@@ -8,11 +8,14 @@ namespace metabolism.Server.Domain
     {
         public static InjuryState Resolve(float health, IEnumerable<InjuryThreshold> thresholds)
         {
+            if (health <= 0)
+                return InjuryState.DISABLED;
+
             InjuryThreshold match = thresholds
-                .Where(t => health >= t.MinHealth && health <= t.MaxHealth)
+                .Where(t => t.State != InjuryState.DISABLED && health >= t.MinHealth)
                 .FirstOrDefault();
 
-            return match?.State ?? InjuryState.DISABLED;
+            return match?.State ?? InjuryState.CRITICAL;
         }
     }
 }
