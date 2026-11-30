@@ -16,15 +16,7 @@ namespace metabolism.Client
         private PlayerActivity _lastActivity = PlayerActivity.None;
         private ActionRestriction _restrictions = ActionRestriction.NONE;
         private string _currentClipset = null;
-
-        private string _animationDictionary = string.Empty;
-        private string _animation = string.Empty;
-        private string _enterAnimation = string.Empty;
-        private string _exitAnimation = string.Empty;
-        private string _playbackType = string.Empty;
-        private int _animationInterval;
         private string _currentAnimationKey = string.Empty;
-        private int _lastPeriodicAnimationTime;
         private int _animationGeneration = 0;
 
 
@@ -206,73 +198,6 @@ namespace metabolism.Client
                 await Delay(100);
             }
         }
-
-
-        private async Task PlayPeriodicAnimation(
-            int ped,
-            string dictionary,
-            string animation,
-            string enterAnimation,
-            string exitAnimation)
-        {
-            if (!string.IsNullOrEmpty(enterAnimation))
-            {
-                TaskPlayAnim(
-                    ped,
-                    dictionary,
-                    enterAnimation,
-                    8f,
-                    -8f,
-                    -1,
-                    0,
-                    0f,
-                    false,
-                    false,
-                    false
-                );
-
-                while (IsEntityPlayingAnim(ped, dictionary, enterAnimation, 3))
-                    await Delay(100);
-            }
-
-            if (!string.IsNullOrEmpty(exitAnimation))
-            {
-                TaskPlayAnim(
-                    ped,
-                    dictionary,
-                    exitAnimation,
-                    8f,
-                    -8f,
-                    -1,
-                    0,
-                    0f,
-                    false,
-                    false,
-                    false
-                );
-
-                while (IsEntityPlayingAnim(ped, dictionary, exitAnimation, 3))
-                    await Delay(100);
-            }
-
-            if (!string.IsNullOrEmpty(animation))
-            {
-                TaskPlayAnim(
-                    ped,
-                    dictionary,
-                    animation,
-                    8f,
-                    -8f,
-                    -1,
-                    0,
-                    0f,
-                    false,
-                    false,
-                    false
-                );
-            }
-        }
-
 
         private async void OnMovementClipsetUpdated(string clipset)
         {
