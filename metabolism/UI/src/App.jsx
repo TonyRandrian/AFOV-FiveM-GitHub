@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import Gauge from "./components/Gauge";
 import BodyRepresentation from "./components/BodyRepresentation";
+import HealMenu from "./components/HealMenu";
+
 
 function App() {
   const [isHudVisible, setHudVisible] = useState(false);
@@ -40,7 +42,7 @@ function App() {
   return (
     <div id="container">
       {
-        gauges && bodyParts && isAllHudVisible && (
+        !isHealMenuOpen && gauges && bodyParts && isAllHudVisible && (
           <div id="permanent-gauge-container">
             <Gauge
               key="PV"
@@ -65,7 +67,7 @@ function App() {
       }
 
       {
-        bodyParts && isHudVisible && isAllHudVisible && (
+        !isHealMenuOpen &&bodyParts && isHudVisible && isAllHudVisible && (
           <div id="body-part-container" /*style={{ display: "flex", flexDirection: "column", color: "red" }}*/>
             {
               <BodyRepresentation bodyParts={bodyParts.BodyParts} />
@@ -81,7 +83,7 @@ function App() {
       }
 
       {
-        gauges && isHudVisible && isAllHudVisible && (
+        !isHealMenuOpen &&gauges && isHudVisible && isAllHudVisible && (
           <div id="hidden-gauge-container">
             {
               gauges.Hiddens.map(gauge => (

@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const ZONES = [
     { value: "HEAD", label: "Head" },
     { value: "TORSO", label: "Torso" },
@@ -66,3 +68,5 @@ function HealMenu({ consumables, onClose }) {
         </div>
     )
 }
+
+export default HealMenu;

@@ -53,7 +53,7 @@ namespace metabolism.Client
             RegisterCommand("heal", new Action(ToggleHealMenu), false);
             RegisterKeyMapping("heal", "Open healing menu", "keyboard", "G");
 
-            RegisterCommand("giveconsumable", new Action<List<object>, string>((args, raw) =>
+            RegisterCommand("giveconsumable", new Action<string, List<object>, string>((source, args, raw) =>
             {
                 if (args.Count < 1)
                     return;
@@ -67,9 +67,10 @@ namespace metabolism.Client
 
         private void ToggleHealMenu()
         {
+            Debug.WriteLine("Toggle Heal Menu activated");
             _isHealMenuOpen = !_isHealMenuOpen;
             SetNuiFocus(_isHealMenuOpen, _isHealMenuOpen);
-            SendNuiMessage("{\action\":\"toggleHealMenu\",\"value\":" + (_isHealMenuOpen ? "true" : "false") + "}");
+            SendNuiMessage("{\"action\":\"toggleHealMenu\",\"value\":" + (_isHealMenuOpen ? "true" : "false") + "}");
         }
 
         private void OnConsumablesUpdated(string consumablesJson)
