@@ -25,6 +25,8 @@ namespace metabolism.Server
             JsonRestrictionConfigProvider restrictionConfig = new JsonRestrictionConfigProvider(resourceName);
             JsonDamageSourceConfigProvider damageSourceConfig = new JsonDamageSourceConfigProvider(resourceName);
             JsonAnimationConfigProvider animationConfig = new JsonAnimationConfigProvider(resourceName);
+            JsonConsumableConfigProvider consumableConfig = new JsonConsumableConfigProvider(resourceName);
+
             PlayerRegistry registry = new PlayerRegistry();
             ClientNotifier notifier = new ClientNotifier();
             BoneBodyPartMapper boneMapper = new BoneBodyPartMapper();
@@ -40,14 +42,17 @@ namespace metabolism.Server
                 damageSourceConfig,
                 restrictions,
                 animations);
+            ConsumableService consumables = new ConsumableService(registry, notifier, restrictions, animations, consumableConfig);
 
-            PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts);
+            PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables);
 
             EventHandlers[Events.PLAYER_JOINED] += new Action<Player>(handler.OnJoined);
             EventHandlers[Events.PLAYER_DROPPED] += new Action<Player>(handler.OnDropped);
             EventHandlers[Events.PLAYER_ACTIVITY_CHANGED] += new Action<Player, int>(handler.OnActivityChanged);
             EventHandlers[Events.PLAYER_DAMAGED] += new Action<Player, int, float, int>(handler.OnPlayerDamaged);
             EventHandlers[Events.PLAYER_RESPAWNED] += new Action<Player>(handler.OnPlayerRespawned);
+            EventHandlers[Events.USE_CONSUMABLE] += new Action<Player, string, string>(handler.OnUseConsumable);
+            EventHandlers[Events.GIVE_CONSUMABLE] += new Action<Player, string, int>(handler.OnGiveConsumable);
 
             Debug.WriteLine("[Metabolism] Script started");
         }

@@ -1,6 +1,7 @@
 ﻿using metabolism.Server.Application.Utils;
 using metabolism.Server.Domain;
 using metabolism.Shared;
+using System.Collections.Generic;
 
 namespace metabolism.Server.Application.Interfaces
 {
@@ -12,5 +13,6 @@ namespace metabolism.Server.Application.Interfaces
         void SendRestrictions(PlayerState state, ActionRestriction restrictions);
         void SendMovementClipset(PlayerState state, string clipset);
         void SendAnimation(PlayerState state, AnimationRule animation);
+        void SendConsumables(PlayerState state, IReadOnlyList<ConsumableStateDto> items);
     }
 }

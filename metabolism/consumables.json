@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "bandage",
+    "Name": "Bandage",
+    "GlobalHealAmount": 10,
+    "ZoneHealAmount": 30,
+    "Icon": "bandage"
+  },
+  {
+    "Id": "medkit",
+    "Name": "Trousse de secours",
+    "GlobalHealAmount": 40,
+    "ZoneHealAmount": 60,
+    "Icon": "medkit"
+  }
+]

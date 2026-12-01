@@ -18,6 +18,7 @@ namespace metabolism.Client
         private string _currentClipset = null;
         private string _currentAnimationKey = string.Empty;
         private int _animationGeneration = 0;
+        private bool _isHealMenuOpen = false;
 
 
         public ClientMain()
@@ -38,6 +39,59 @@ namespace metabolism.Client
                 new Action<string>(OnMovementClipsetUpdated);
             EventHandlers[Events.UPDATE_ANIMATION] +=
                 new Action<string, string, string, string, string, int>(OnAnimationUpdated);
+            EventHandlers[Events.UPDATE_CONSUMABLES] +=
+                new Action<string>(OnConsumablesUpdated);
+
+            RegisterNuiCallbackType("useConsumable");
+            RegisterNuiCallbackType("closeHealMenu");
+
+            EventHandlers["__cfx_nui:useConsumable"] +=
+                new Action<IDictionary<string, object>, CallbackDelegate>(OnNuiUseConsumable);
+            EventHandlers["__cfx_nui:closeHealMenu"] +=
+                new Action<IDictionary<string, object>, CallbackDelegate>(OnNuiCloseHealMenu);
+
+            RegisterCommand("heal", new Action(ToggleHealMenu), false);
+            RegisterKeyMapping("heal", "Open healing menu", "keyboard", "G");
+
+            RegisterCommand("giveconsumable", new Action<List<object>, string>((args, raw) =>
+            {
+                if (args.Count < 1)
+                    return;
+
+                string consumableId = args[0].ToString();
+                int quantity = args.Count > 1 ? Convert.ToInt32(args[1]) : 1;
+
+                TriggerServerEvent(Events.GIVE_CONSUMABLE, consumableId, quantity);
+            }), false);
+        }
+
+        private void ToggleHealMenu()
+        {
+            _isHealMenuOpen = !_isHealMenuOpen;
+            SetNuiFocus(_isHealMenuOpen, _isHealMenuOpen);
+            SendNuiMessage("{\action\":\"toggleHealMenu\",\"value\":" + (_isHealMenuOpen ? "true" : "false") + "}");
+        }
+
+        private void OnConsumablesUpdated(string consumablesJson)
+        {
+            SendNuiMessage("{\"action\":\"updateConsumables\", \"value\":" + consumablesJson + "}");
+        }
+
+        private void OnNuiUseConsumable(IDictionary<string, object> data, CallbackDelegate callback)
+        {
+            string consumableId = data["consumableId"].ToString();
+            string targetZone = data["targetZone"].ToString();
+
+            TriggerServerEvent(Events.USE_CONSUMABLE, consumableId, targetZone);
+
+            callback(new { ok = true });
+        }
+
+        private void OnNuiCloseHealMenu(IDictionary<string, object> data, CallbackDelegate callback)
+        {
+            _isHealMenuOpen = false;
+            SetNuiFocus(false, false);
+            callback(new { ok = true });
         }
 
         private void EnablePvP()
@@ -50,7 +104,6 @@ namespace metabolism.Client
         {
             _restrictions = (ActionRestriction)restrictions;
         }
-
 
         private async void OnAnimationUpdated(
             string dictionary,

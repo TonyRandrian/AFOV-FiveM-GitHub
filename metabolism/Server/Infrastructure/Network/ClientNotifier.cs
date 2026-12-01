@@ -100,5 +100,11 @@ namespace metabolism.Server.Infrastructure.Network
                 animation?.Interval ?? 0
             );
         }
+
+        public void SendConsumables(PlayerState state, IReadOnlyList<ConsumableStateDto> items)
+        {
+            string json = JsonConvert.SerializeObject(items);
+            state.Player.TriggerEvent(Events.UPDATE_CONSUMABLES, json);
+        }
     }
 }

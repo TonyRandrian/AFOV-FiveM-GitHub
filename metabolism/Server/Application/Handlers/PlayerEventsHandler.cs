@@ -1,6 +1,8 @@
 ﻿using CitizenFX.Core;
 using metabolism.Server.Application.Services;
+using metabolism.Server.Domain;
 using metabolism.Shared;
+using System;
 
 namespace metabolism.Server.Application.Handlers
 {
@@ -9,17 +11,20 @@ namespace metabolism.Server.Application.Handlers
         private readonly PlayerSessionService _sessions;
         private readonly GaugeService _gauges;
         private readonly BodyPartService _bodyParts;
+        private readonly ConsumableService _consumables;
 
 
         public PlayerEventsHandler(
             PlayerSessionService sessions,
             GaugeService gauges,
-            BodyPartService bodyParts
+            BodyPartService bodyParts,
+            ConsumableService consumables
             )
         {
             _sessions = sessions;
             _gauges = gauges;
             _bodyParts = bodyParts;
+            _consumables = consumables;
         }
 
         public void OnJoined([FromSource] Player player)
@@ -40,12 +45,25 @@ namespace metabolism.Server.Application.Handlers
 
         public void OnPlayerDamaged([FromSource] Player player, int boneId, float damageAmount, int source)
         {
-            _bodyParts.ApplyDamage(player.Handle, boneId, damageAmount, (DamageSource)source); 
+            _bodyParts.ApplyDamage(player.Handle, boneId, damageAmount, (DamageSource)source);
         }
-        
+
         public void OnPlayerRespawned([FromSource] Player player)
         {
             _bodyParts.RevivePlayer(player.Handle);
+        }
+
+        public void OnUseConsumable([FromSource] Player player, string consumableId, string targetZone)
+        {
+            if (!Enum.TryParse(targetZone, true, out BodyPartEnum zone))
+                return;
+
+            _consumables.UseConsumable(player.Handle, consumableId, zone);
+        }
+
+        public void OnGiveConsumable([FromSource] Player player, string consumableId, int quantity)
+        {
+            _consumables.GiveConsumable(player.Handle, consumableId, quantity);
         }
     }
 }

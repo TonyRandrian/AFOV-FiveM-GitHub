@@ -8,6 +8,8 @@ function App() {
   const [isAllHudVisible, setAllHudVisible] = useState(true);
   const [gauges, setGauges] = useState(null);
   const [bodyParts, setBodyParts] = useState(null);
+  const [consumables, setConsumables] = useState([]);
+  const [isHealMenuOpen, setHealMenuOpen] = useState(false);
 
   useEffect(() => {
     const handler = (event) => {
@@ -22,6 +24,12 @@ function App() {
       }
       else if (event.data.action === "updateBodyParts") {
         setBodyParts(event.data.value);
+      }
+      else if (event.data.action === "updateConsumables") {
+        setConsumables(event.data.value);
+      }
+      else if (event.data.action === "toggleHealMenu") {
+        setHealMenuOpen(event.data.value);
       }
     };
 
@@ -61,14 +69,14 @@ function App() {
           <div id="body-part-container" /*style={{ display: "flex", flexDirection: "column", color: "red" }}*/>
             {
               <BodyRepresentation bodyParts={bodyParts.BodyParts} />
-              // bodyParts.BodyParts.map(bodyPart => (
-              //   <div>
-              //     <div>{bodyPart.BodyPart}</div>
-              //     <div>{bodyPart.Health}</div>
-              //   </div>
-              // ))
             }
           </div>
+        )
+      }
+
+      {
+        isHealMenuOpen && (
+          <HealMenu consumables={consumables} onClose={() => setHealMenuOpen(false)} />
         )
       }
 
