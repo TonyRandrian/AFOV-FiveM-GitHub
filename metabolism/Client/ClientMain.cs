@@ -19,6 +19,13 @@ namespace metabolism.Client
         private string _currentAnimationKey = string.Empty;
         private int _animationGeneration = 0;
         private bool _isHealMenuOpen = false;
+        private string _pendingDictionary = string.Empty;
+        private string _pendingAnimation = string.Empty;
+        private string _pendingEnterAnimation = string.Empty;
+        private string _pendingExitAnimation = string.Empty;
+        private string _pendingPlaybackType = string.Empty;
+        private int _pendingInterval = 0;
+        private bool _isAnimationBlocked = false;
 
 
         public ClientMain()
@@ -123,23 +130,43 @@ namespace metabolism.Client
             if (key == _currentAnimationKey)
                 return;
 
+            _currentAnimationKey = key;
+            _pendingDictionary = dictionary;
+            _pendingAnimation = animation;
+            _pendingEnterAnimation = enterAnimation;
+            _pendingExitAnimation = exitAnimation;
+            _pendingPlaybackType = playbackType;
+            _pendingInterval = interval;
+
+            ApplyPendingAnimation();
+        }
+
+        private async void ApplyPendingAnimation()
+        {
             int generation = ++_animationGeneration;
             int ped = PlayerPedId();
 
             ClearPedSecondaryTask(ped);
-            _currentAnimationKey = key;
 
-            if (string.IsNullOrEmpty(dictionary))
+            if (string.IsNullOrEmpty(_pendingDictionary))
             {
-                _currentAnimationKey = string.Empty;
+                _isAnimationBlocked = false;
                 return;
             }
 
-            RequestAnimDict(dictionary);
+            if (!IsSafeToPlayAnimation(ped))
+            {
+                _isAnimationBlocked = true;
+                return;
+            }
+
+            _isAnimationBlocked = false;
+
+            RequestAnimDict(_pendingDictionary);
 
             int attempts = 0;
 
-            while (!HasAnimDictLoaded(dictionary) && attempts < 100)
+            while (!HasAnimDictLoaded(_pendingDictionary) && attempts < 100)
             {
                 await Delay(10);
                 attempts++;
@@ -148,36 +175,37 @@ namespace metabolism.Client
             if (generation != _animationGeneration)
                 return;
 
-            if (!HasAnimDictLoaded(dictionary))
+            if (!HasAnimDictLoaded(_pendingDictionary))
             {
-                Debug.WriteLine($"[Metabolism] Animation dictionary not loaded: {dictionary}");
-                _currentAnimationKey = string.Empty;
+                Debug.WriteLine($"[Metabolism] Animation dictionary not loaded: {_pendingDictionary}");
                 return;
             }
 
             ped = PlayerPedId();
+            string animationName = !string.IsNullOrEmpty(_pendingAnimation)
+                ? _pendingAnimation
+                : _pendingEnterAnimation;
 
-            if (playbackType == "PERMANENT")
+            if (_pendingPlaybackType == "PERMANENT")
             {
                 TaskPlayAnim(
-                    ped, dictionary, animationName,
+                    ped, _pendingDictionary, animationName,
                     8f, -8f, -1, 1, 0f,
                     false, false, false
                 );
             }
-            else if (playbackType == "PERIODIC")
+            else if (_pendingPlaybackType == "PERIODIC")
             {
                 _ = RunPeriodicAnimation(
                     generation,
-                    dictionary,
-                    animation,
-                    enterAnimation,
-                    exitAnimation,
-                    interval
+                    _pendingDictionary,
+                    _pendingAnimation,
+                    _pendingEnterAnimation,
+                    _pendingExitAnimation,
+                    _pendingInterval
                 );
             }
         }
-
 
         private async Task RunPeriodicAnimation(
             int generation,
@@ -191,6 +219,15 @@ namespace metabolism.Client
 
             while (generation == _animationGeneration)
             {
+                if (!IsSafeToPlayAnimation(ped))
+                {
+                    _isAnimationBlocked = true;
+                    await Delay(500);
+                    continue;
+                }
+
+                _isAnimationBlocked = false;
+
                 if (!string.IsNullOrEmpty(enterAnimation))
                 {
                     await PlayAndWaitAnimation(
@@ -289,6 +326,16 @@ namespace metabolism.Client
             int playerPed = Game.PlayerPed.Handle;
             SetEntityHealth(playerPed, 0);
             Debug.WriteLine("[Metabolism] Player died.");
+        }
+
+        private bool IsSafeToPlayAnimation(int ped)
+        {
+            return !IsPedInAnyVehicle(ped, false)
+                && !IsPedFalling(ped)
+                && !IsPedRagdoll(ped)
+                && !IsPedClimbing(ped)
+                && !IsPedSwimming(ped)
+                && !IsEntityDead(ped);
         }
 
         private async void OnPlayerSpawned(IDictionary<string, object> infos)
@@ -411,6 +458,14 @@ namespace metabolism.Client
             RestorePlayerStamina(Game.Player.Handle, 1.0f);
 
             int ped = PlayerPedId();
+
+            if (_isAnimationBlocked
+                && _pendingPlaybackType == "PERMANENT"
+                && IsSafeToPlayAnimation(ped))
+            {
+                ApplyPendingAnimation();
+            }
+
             PlayerActivity current = PlayerActivity.None;
 
             if (IsPedSwimmingUnderWater(ped))
