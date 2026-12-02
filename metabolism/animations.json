@@ -6,7 +6,7 @@
         "EnterAnimation": "enter",
         "ExitAnimation": "exit",
         "PlaybackType": "PERIODIC",
-        "Interval": 20,
+        "Interval": 25,
         "Priority": 50
     },
     {
@@ -15,7 +15,7 @@
         "Dictionary": "amb@world_human_bum_standing@drunk@idle_a",
         "Animation": "idle_a",
         "PlaybackType": "PERIODIC",
-        "Interval": 12,
+        "Interval": 25,
         "Priority": 80
     },
     {
@@ -33,7 +33,7 @@
         "EnterAnimation": "enter_male",
         "ExitAnimation": "exit_male",
         "PlaybackType": "PERIODIC",
-        "Interval": 12,
+        "Interval": 30,
         "Priority": 85
     },
     {
@@ -50,7 +50,7 @@
         "Dictionary": "misstattoo_parlour@shop_ig_4bplayer",
         "Animation": "left_arm_idle_b",
         "PlaybackType": "PERIODIC",
-        "Interval": 20,
+        "Interval": 25,
         "Priority": 50
     },
     {
@@ -59,7 +59,7 @@
         "Dictionary": "random@chasethieves1",
         "Animation": "struggle_loop_a_shopkeeper",
         "PlaybackType": "PERIODIC",
-        "Interval": 12,
+        "Interval": 25,
         "Priority": 75
     },
     {
@@ -68,7 +68,7 @@
         "Dictionary": "misstattoo_parlour@shop_ig_4bplayer",
         "Animation": "right_arm_idle_b",
         "PlaybackType": "PERIODIC",
-        "Interval": 20,
+        "Interval": 25,
         "Priority": 50
     },
     {
@@ -77,7 +77,7 @@
         "Dictionary": "random@chasethieves1",
         "Animation": "struggle_loop_a_shopkeeper",
         "PlaybackType": "PERIODIC",
-        "Interval": 12,
+        "Interval": 25,
         "Priority": 75
     },
     {
