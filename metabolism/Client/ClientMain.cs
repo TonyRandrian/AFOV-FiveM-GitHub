@@ -407,6 +407,9 @@ namespace metabolism.Client
         {
             await Delay(100);
 
+            // disable stamina consumption
+            RestorePlayerStamina(Game.Player.Handle, 1.0f);
+
             int ped = PlayerPedId();
             PlayerActivity current = PlayerActivity.None;
 

@@ -15,7 +15,6 @@ namespace metabolism.Server
     {
         private readonly GaugeService _gauges;
 
-
         public ServerMain()
         {
             string resourceName = GetCurrentResourceName();
