@@ -1,10 +1,10 @@
-﻿using metabolism.Server.Application.Interfaces;
+﻿using CitizenFX.Core;
+using metabolism.Server.Application.Interfaces;
 using metabolism.Server.Domain;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using static CitizenFX.Core.Native.API;
 
 namespace metabolism.Server.Infrastructure.Config
