@@ -14,5 +14,6 @@ namespace metabolism.Server.Domain
         public float DefaultVariationDrain { get; set; }
         public GaugeVariationCondition VariationCondition { get; set; }
         public GaugeDisplayTypeEnum DisplayType { get; set; }
+        public float RegenDelay { get; set; } = 0f;
     }
 }

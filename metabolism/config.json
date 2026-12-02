@@ -21,7 +21,8 @@
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 10.0,
     "DefaultVariationDrain": 5.0,
-    "DisplayType": "Permanent"
+    "DisplayType": "Permanent",
+    "RegenDelay": 5.0
   },
   {
     "Id": "00000000-0000-0000-0000-000000000003",
@@ -33,7 +34,8 @@
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 5.0,
     "DefaultVariationDrain": 8.0,
-    "DisplayType": "Permanent"
+    "DisplayType": "Permanent",
+    "RegenDelay": 5.0
   },
   {
     "Id": "00000000-0000-0000-0000-000000000004",

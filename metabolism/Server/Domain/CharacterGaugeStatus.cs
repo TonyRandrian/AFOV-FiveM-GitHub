@@ -11,6 +11,7 @@ namespace metabolism.Server.Domain
         public float Max { get; set; }
         public float DrainPerSecond { get; }
         public float RegenPerSecond { get; }
+        private float _secondsSinceActive;
 
 
         public CharacterGaugeStatus(GaugeDefinition def)
@@ -20,15 +21,22 @@ namespace metabolism.Server.Domain
             Value = def.DefaultMaxValue;
             DrainPerSecond = def.DefaultVariationDrain;
             RegenPerSecond = def.DefaultVariationRegen;
+            _secondsSinceActive = 0f;
         }
 
         public void Drain(float seconds)
         {
             Value = Math.Max(Definition.DefaultMinValue, Value - DrainPerSecond * seconds);
+            _secondsSinceActive = 0f;
         }
 
         public void Regen(float seconds)
         {
+            _secondsSinceActive += seconds;
+
+            if (_secondsSinceActive < Definition.RegenDelay)
+                return;
+
             Value = Math.Min(Max, Value + RegenPerSecond * seconds);
         }
 
