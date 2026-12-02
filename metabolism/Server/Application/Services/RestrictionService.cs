@@ -10,14 +10,20 @@ namespace metabolism.Server.Application.Services
     public class RestrictionService
     {
         private readonly IClientNotifier _notifier;
-        private readonly Dictionary<(BodyPartEnum, InjuryState), ActionRestriction> _rules;
+        private readonly Dictionary<(BodyPartEnum, InjuryState), ActionRestriction> _bodyPartRules;
+        private readonly Dictionary<(string, InjuryState), ActionRestriction> _gaugeRules;
 
 
-        public RestrictionService(IClientNotifier notifier, IRestrictionConfigProvider configProvider)
+        public RestrictionService(
+            IClientNotifier notifier, 
+            IRestrictionConfigProvider configProvider,
+            IGaugeRestrictionConfigProvider gaugeConfigProvider)
         {
             _notifier = notifier;
-            _rules = configProvider.LoadRestrictionRules()
+            _bodyPartRules = configProvider.LoadRestrictionRules()
                 .ToDictionary(rule => (rule.BodyPart, rule.State), rule => rule.Restrictions);
+            _gaugeRules = gaugeConfigProvider.LoadGaugeRestrictionRules()
+                .ToDictionary(rule => (rule.GaugeName, rule.State), rule => rule.Restrictions);
         }
 
         public void Refresh(PlayerState state)
@@ -28,7 +34,17 @@ namespace metabolism.Server.Application.Services
             {
                 InjuryState injuryState = status.GetInjuryState();
 
-                if (_rules.TryGetValue((status.BodyPart.BodyPart, injuryState), out ActionRestriction restriction))
+                if (_bodyPartRules.TryGetValue((status.BodyPart.BodyPart, injuryState), out ActionRestriction restriction))
+                {
+                    result |= restriction;
+                }
+            }
+
+            foreach (CharacterGaugeStatus gauge in state.Gauges)
+            {
+                InjuryState gaugeState = gauge.GetInjuryState();
+
+                if (_gaugeRules.TryGetValue((gauge.Definition.Name, gaugeState), out ActionRestriction restriction))
                 {
                     result |= restriction;
                 }

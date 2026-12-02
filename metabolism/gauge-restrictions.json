@@ -1,0 +1,12 @@
+[
+  {
+    "GaugeName": "Stamina",
+    "State": "CRITICAL",
+    "Restrictions": "SLOW_MOVEMENT"
+  },
+  {
+    "GaugeName": "Stamina",
+    "State": "DISABLED",
+    "Restrictions": "NO_SPRINT, NO_JUMP, SLOW_MOVEMENT"
+  }
+]

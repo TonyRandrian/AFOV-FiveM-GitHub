@@ -11,14 +11,17 @@ namespace metabolism.Server.Application.Services
     {
         private readonly PlayerRegistry _registry;
         private readonly IClientNotifier _notifier;
+        private readonly RestrictionService _restrictions;
 
 
         public GaugeService(
             PlayerRegistry registry,
-            IClientNotifier notifier)
+            IClientNotifier notifier,
+            RestrictionService restrictions)
         {
             _registry = registry;
             _notifier = notifier;
+            _restrictions = restrictions;
         }
 
         public void SetActivity(string handle, PlayerActivity activity)
@@ -37,6 +40,7 @@ namespace metabolism.Server.Application.Services
                 {
                     UpdateGauges(state, deltaSeconds);
                     _notifier.SendGauges(state);
+                    _restrictions.Refresh(state);
                 }
                 catch (Exception ex)
                 {

@@ -25,14 +25,15 @@ namespace metabolism.Server
             JsonDamageSourceConfigProvider damageSourceConfig = new JsonDamageSourceConfigProvider(resourceName);
             JsonAnimationConfigProvider animationConfig = new JsonAnimationConfigProvider(resourceName);
             JsonConsumableConfigProvider consumableConfig = new JsonConsumableConfigProvider(resourceName);
+            JsonGaugeRestrictionConfigProvider gaugeRestrictionConfig = new JsonGaugeRestrictionConfigProvider(resourceName);
 
             PlayerRegistry registry = new PlayerRegistry();
             ClientNotifier notifier = new ClientNotifier();
             BoneBodyPartMapper boneMapper = new BoneBodyPartMapper();
 
             PlayerSessionService sessions = new PlayerSessionService(gaugeConfig, bodyPartConfig, registry, notifier);
-            _gauges = new GaugeService(registry, notifier);
-            RestrictionService restrictions = new RestrictionService(notifier, restrictionConfig);
+            RestrictionService restrictions = new RestrictionService(notifier, restrictionConfig, gaugeRestrictionConfig);
+            _gauges = new GaugeService(registry, notifier, restrictions);
             AnimationService animations = new AnimationService(notifier, animationConfig);
             BodyPartService bodyParts = new BodyPartService(
                 registry,

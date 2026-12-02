@@ -1,4 +1,5 @@
-﻿using System;
+﻿using metabolism.Shared;
+using System;
 
 namespace metabolism.Server.Domain
 {
@@ -29,6 +30,11 @@ namespace metabolism.Server.Domain
         public void Regen(float seconds)
         {
             Value = Math.Min(Max, Value + RegenPerSecond * seconds);
+        }
+
+        public InjuryState GetInjuryState()
+        {
+            return GaugeStateResolver.Resolve(this);
         }
     }
 }
