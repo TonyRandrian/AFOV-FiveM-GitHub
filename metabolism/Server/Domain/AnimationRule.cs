@@ -4,7 +4,8 @@ namespace metabolism.Server.Domain
 {
     public class AnimationRule
     {
-        public BodyPartEnum BodyPart { get; set; }
+        public BodyPartEnum? BodyPart { get; set; }
+        public string GaugeName { get; set; }
         public InjuryState State { get; set; }
         public string Dictionary { get; set; }
         public string Animation { get; set; }

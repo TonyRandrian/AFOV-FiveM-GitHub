@@ -1,5 +1,4 @@
-﻿using CitizenFX.Core;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using static CitizenFX.Core.Native.API;
 
@@ -23,16 +22,10 @@ namespace metabolism.Client.Services
             if (eventArgs == null || eventArgs.Count <= 7)
                 return DamageSource.UNKNOWN;
 
-            int victimPed = Convert.ToInt32(eventArgs[0]);
             int attackerPed = Convert.ToInt32(eventArgs[1]);
             uint weaponHash = unchecked(
                                 (uint)Convert.ToInt32(eventArgs[6])
                               );
-
-            if ((weaponHash == Hash("WEAPON_DROWNING")
-                || weaponHash == Hash("WEAPON_DROWNING_IN_VEHICLE")
-                || IsPlayerDrowning(victimPed)) && attackerPed == -1)
-                return DamageSource.DROWNING;
 
             if (weaponHash == Hash("WEAPON_FALL"))
                 return DamageSource.FALL;
@@ -71,33 +64,6 @@ namespace metabolism.Client.Services
         private static uint Hash(string name)
         {
             return unchecked((uint)GetHashKey(name));
-        }
-
-        private static bool IsPlayerDrowning(int ped)
-        {
-            int playerId = NetworkGetPlayerIndexFromPed(ped);
-
-            if (playerId == -1)
-                return false;
-
-            float airRemaining = GetPlayerUnderwaterTimeRemaining(playerId);
-
-            if (airRemaining > 0.0f)
-                return false;
-
-            if (IsPedSwimmingUnderWater(ped))
-                return true;
-
-            // Véhicule immergé
-            if (IsPedInAnyVehicle(ped, false))
-            {
-                int vehicle = GetVehiclePedIsIn(ped, false);
-
-                if (GetEntitySubmergedLevel(vehicle) > 0.7f)
-                    return true;
-            }
-
-            return false;
         }
     }
 }

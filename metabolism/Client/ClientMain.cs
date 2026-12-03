@@ -10,7 +10,6 @@ namespace metabolism.Client
 {
     public class ClientMain : BaseScript
     {
-
         private bool _isHudVisible = false;
         private bool _isAllHudVisible = true;
         private PlayerActivity _lastActivity = PlayerActivity.None;
@@ -348,6 +347,12 @@ namespace metabolism.Client
             SetEntityMaxHealth(ped, 10000);
             SetEntityHealth(ped, 10000);
             SetPedSuffersCriticalHits(ped, true);
+
+            // disable native drowning death
+            SetPedDiesInWater(ped, false);
+            SetPedDiesInSinkingVehicle(ped, false);
+            SetPedMaxTimeUnderwater(ped, 999999f);
+            SetPedMaxTimeInWater(ped, 999999f);
 
             TriggerServerEvent(Events.PLAYER_RESPAWNED);
         }

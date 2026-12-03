@@ -14,6 +14,8 @@ namespace metabolism.Server
     public class ServerMain : BaseScript
     {
         private readonly GaugeService _gauges;
+        private readonly DrowningService _drowning;
+
 
         public ServerMain()
         {
@@ -33,8 +35,8 @@ namespace metabolism.Server
 
             PlayerSessionService sessions = new PlayerSessionService(gaugeConfig, bodyPartConfig, registry, notifier);
             RestrictionService restrictions = new RestrictionService(notifier, restrictionConfig, gaugeRestrictionConfig);
-            _gauges = new GaugeService(registry, notifier, restrictions);
             AnimationService animations = new AnimationService(notifier, animationConfig);
+            _gauges = new GaugeService(registry, notifier, restrictions, animations);
             BodyPartService bodyParts = new BodyPartService(
                 registry,
                 notifier,
@@ -42,6 +44,7 @@ namespace metabolism.Server
                 damageSourceConfig,
                 restrictions,
                 animations);
+            _drowning = new DrowningService(registry, bodyParts);
             ConsumableService consumables = new ConsumableService(registry, notifier, restrictions, animations, consumableConfig);
 
             PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables);
@@ -62,6 +65,7 @@ namespace metabolism.Server
         {
             await Delay(1000);
             _gauges.Update(1f);
+            _drowning.Update(1f);
         }
     }
 }

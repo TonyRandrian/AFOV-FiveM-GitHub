@@ -21,17 +21,31 @@ namespace metabolism.Server.Application.Services
 
         public void Refresh(PlayerState state)
         {
-            AnimationRule[] activeRules = state.BodyPartsStatus
+            IEnumerable<AnimationRule> bodyPartRules = state.BodyPartsStatus
                 .Select(status =>
                 {
                     InjuryState injuryState = status.GetInjuryState();
 
                     return _rules.FirstOrDefault(r =>
-                        r.BodyPart == status.BodyPart.BodyPart &&
+                        r.BodyPart.HasValue &&
+                        r.BodyPart.Value == status.BodyPart.BodyPart &&
                         r.State == injuryState);
                 })
-                .Where(rule => rule != null)
-                .ToArray();
+                .Where(rule => rule != null);
+
+            IEnumerable<AnimationRule> gaugeRules = state.Gauges
+                .Select(gauge =>
+                {
+                    InjuryState gaugeState = gauge.GetInjuryState();
+
+                    return _rules.FirstOrDefault(r =>
+                        !string.IsNullOrEmpty(r.GaugeName) &&
+                        r.GaugeName == gauge.Definition.Name &&
+                        r.State == gaugeState);
+                })
+                .Where(rule => rule != null);
+
+            AnimationRule[] activeRules = bodyPartRules.Concat(gaugeRules).ToArray();
 
             AnimationRule bestMovement = activeRules
                 .Where(r => !string.IsNullOrWhiteSpace(r.MovementClipset))
