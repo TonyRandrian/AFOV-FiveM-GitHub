@@ -25,7 +25,7 @@ namespace metabolism.Client
         private string _pendingPlaybackType = string.Empty;
         private int _pendingInterval = 0;
         private bool _isAnimationBlocked = false;
-
+        private const int DrownDeathDurationMs = 3000;
 
         public ClientMain()
         {
@@ -320,14 +320,34 @@ namespace metabolism.Client
             _currentClipset = clipset;
         }
 
-        private void OnPlayerDied()
+        private async void OnPlayerDied()
         {
-            int playerPed = Game.PlayerPed.Handle;
+            int ped = Game.PlayerPed.Handle;
 
             ResetAnimationState();
 
-            SetEntityHealth(playerPed, 0);
+            if (IsEntityInWater(ped))
+            {
+                await PlayDrowningDeath(ped);
+            }
+            else
+            {
+                SetEntityHealth(ped, 0);
+            }
+
             Debug.WriteLine("[Metabolism] Player died.");
+        }
+
+        private async Task PlayDrowningDeath(int ped)
+        {
+            SetEntityHealth(ped, GetEntityMaxHealth(ped));
+
+            SetPedCanRagdoll(ped, true);
+            SetPedToRagdoll(ped, DrownDeathDurationMs, DrownDeathDurationMs, 0, true, true, false);
+
+            await Delay(DrownDeathDurationMs);
+
+            SetEntityHealth(ped, 0);
         }
 
         private void ResetAnimationState()
