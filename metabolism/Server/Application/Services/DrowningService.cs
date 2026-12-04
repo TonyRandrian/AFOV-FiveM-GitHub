@@ -6,7 +6,7 @@ namespace metabolism.Server.Application.Services
 {
     public class DrowningService
     {
-        private const float DamagePerSecond = 2.5f;
+        private const float DamagePerSecond = 20f;
         private const int NoBone = 0;
         private readonly PlayerRegistry _registry;
         private readonly BodyPartService _bodyParts;
