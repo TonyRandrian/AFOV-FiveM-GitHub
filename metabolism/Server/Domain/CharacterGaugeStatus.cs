@@ -44,5 +44,11 @@ namespace metabolism.Server.Domain
         {
             return GaugeStateResolver.Resolve(this);
         }
+
+        public void Reset()
+        {
+            Value = Max;
+            _secondsSinceActive = 0f;
+        }
     }
 }

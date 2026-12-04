@@ -41,6 +41,9 @@ namespace metabolism.Server.Application.Services
             {
                 try
                 {
+                    if (state.Health.IsDead)
+                        continue;
+
                     UpdateGauges(state, deltaSeconds);
                     _notifier.SendGauges(state);
                     _restrictions.Refresh(state);

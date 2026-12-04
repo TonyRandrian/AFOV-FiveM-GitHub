@@ -110,8 +110,14 @@ namespace metabolism.Server.Application.Services
                 bpcs.FullyHeal();
             }
 
+            foreach (CharacterGaugeStatus gauge in state.Gauges)
+            {
+                gauge.Reset();
+            }
+
             state.Health.Revive();
             _notifier.SendBodyParts(state);
+            _notifier.SendGauges(state);
             _restrictions.Refresh(state);
             _animations.Refresh(state);
         }

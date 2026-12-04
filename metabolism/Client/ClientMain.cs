@@ -323,8 +323,25 @@ namespace metabolism.Client
         private void OnPlayerDied()
         {
             int playerPed = Game.PlayerPed.Handle;
+
+            ResetAnimationState();
+
             SetEntityHealth(playerPed, 0);
             Debug.WriteLine("[Metabolism] Player died.");
+        }
+
+        private void ResetAnimationState()
+        {
+            _animationGeneration++;
+            _currentAnimationKey = string.Empty;
+            _pendingDictionary = string.Empty;
+            _pendingAnimation = string.Empty;
+            _pendingEnterAnimation = string.Empty;
+            _pendingExitAnimation = string.Empty;
+            _pendingPlaybackType = string.Empty;
+            _pendingInterval = 0;
+            _isAnimationBlocked = false;
+            _currentClipset = null;
         }
 
         private bool IsSafeToPlayAnimation(int ped)
@@ -339,10 +356,14 @@ namespace metabolism.Client
 
         private async void OnPlayerSpawned(IDictionary<string, object> infos)
         {
+            int ped = Game.PlayerPed.Handle;
+            ResetAnimationState();
+            ClearPedTasksImmediately(ped);
+            ResetPedMovementClipset(ped, 0f);
+
             await Delay(500);
 
             EnablePvP();
-            int ped = Game.PlayerPed.Handle;
 
             SetEntityMaxHealth(ped, 10000);
             SetEntityHealth(ped, 10000);
