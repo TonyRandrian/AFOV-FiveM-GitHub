@@ -422,6 +422,7 @@ namespace metabolism.Client
         private void OnSleepEffectUpdated(float intensity)
         {
             _targetSleepEffect = Math.Max(0f, Math.Min(1f, intensity));
+            SendSleepEffectToNui(_targetSleepEffect);
         }
 
         private void ResetSleepEffect()
@@ -434,6 +435,14 @@ namespace metabolism.Client
                 ClearTimecycleModifier();
                 _sleepTimecycleActive = false;
             }
+
+            SendSleepEffectToNui(0f);
+        }
+
+        private void SendSleepEffectToNui(float value)
+        {
+            string formatted = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            SendNuiMessage("{\"action\":\"updateSleepEffect\", \"value\":" + formatted + "}");
         }
 
         private void OnBodyPartUpdated(string bodyPartJson)

@@ -3,6 +3,7 @@ import "./App.css";
 import Gauge from "./components/Gauge";
 import BodyRepresentation from "./components/BodyRepresentation";
 import HealMenu from "./components/HealMenu";
+import SleepOverlay from './components/SleepOverlay';
 
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
   const [bodyParts, setBodyParts] = useState(null);
   const [consumables, setConsumables] = useState([]);
   const [isHealMenuOpen, setHealMenuOpen] = useState(false);
+  const [sleepIntensity, setSleepIntensity] = useState(0);
 
   useEffect(() => {
     const handler = (event) => {
@@ -32,6 +34,9 @@ function App() {
       }
       else if (event.data.action === "toggleHealMenu") {
         setHealMenuOpen(event.data.value);
+      }
+      else if (event.data.action === "updateSleepEffect") {
+        setSleepIntensity(event.data.value);
       }
     };
 
@@ -67,7 +72,7 @@ function App() {
       }
 
       {
-        !isHealMenuOpen &&bodyParts && isHudVisible && isAllHudVisible && (
+        !isHealMenuOpen && bodyParts && isHudVisible && isAllHudVisible && (
           <div id="body-part-container" /*style={{ display: "flex", flexDirection: "column", color: "red" }}*/>
             {
               <BodyRepresentation bodyParts={bodyParts.BodyParts} />
@@ -83,7 +88,7 @@ function App() {
       }
 
       {
-        !isHealMenuOpen &&gauges && isHudVisible && isAllHudVisible && (
+        !isHealMenuOpen && gauges && isHudVisible && isAllHudVisible && (
           <div id="hidden-gauge-container">
             {
               gauges.Hiddens.map(gauge => (
@@ -105,6 +110,8 @@ function App() {
           </div>
         )
       }
+
+      <SleepOverlay intensity={sleepIntensity} />
     </div>
   );
 }

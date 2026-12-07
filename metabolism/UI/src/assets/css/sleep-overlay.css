@@ -1,0 +1,31 @@
+.sleep-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none; /* les clics passent au travers (menu de soin utilisable) */
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Paupieres hautes et basses. */
+.sleep-lid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #000;
+    /* fermeture douce entre deux mises a jour du sommeil */
+    transition: height 0.8s ease-out;
+}
+
+.sleep-lid--top {
+    top: 0;
+    border-bottom-left-radius: 50% 40px;
+    border-bottom-right-radius: 50% 40px;
+    box-shadow: 0 20px 35px 12px rgba(0, 0, 0, 0.9);
+}
+
+.sleep-lid--bottom {
+    bottom: 0;
+    border-top-left-radius: 50% 40px;
+    border-top-right-radius: 50% 40px;
+    box-shadow: 0 -20px 35px 12px rgba(0, 0, 0, 0.9);
+}
