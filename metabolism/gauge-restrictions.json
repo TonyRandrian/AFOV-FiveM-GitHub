@@ -8,5 +8,15 @@
     "GaugeName": "Stamina",
     "State": "DISABLED",
     "Restrictions": "NO_SPRINT, NO_JUMP, SLOW_MOVEMENT"
+  },
+  {
+    "GaugeName": "Sleep",
+    "State": "CRITICAL",
+    "Restrictions": "SLOW_MOVEMENT"
+  },
+  {
+    "GaugeName": "Sleep",
+    "State": "DISABLED",
+    "Restrictions": "SLOW_MOVEMENT"
   }
 ]

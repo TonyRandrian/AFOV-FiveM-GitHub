@@ -25,10 +25,6 @@ namespace metabolism.Server.Application.Services
                 return;
 
             float intensity = SleepEffectResolver.Resolve(sleep);
-
-            if (sleep.Value <= sleep.Definition.LowerCriticalThreshold)
-                _notifier.SendRestrictions(state, Shared.ActionRestriction.SLOW_MOVEMENT);
-            
             _notifier.SendSleepEffect(state, intensity);
         }
     }
