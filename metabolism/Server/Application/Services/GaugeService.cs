@@ -99,16 +99,13 @@ namespace metabolism.Server.Application.Services
 
         public void SetSleep(string handle, int value)
         {
-            Debug.WriteLine($"Tonga ato player : {handle}, value : {value}" );
             if (_registry.TryGet(handle, out PlayerState state))
             {
-                Debug.WriteLine("Hita ilay player");
                 foreach (CharacterGaugeStatus status in state.Gauges)
                 {
                     if (status.Definition.Name == "Sleep")
                     {
                         status.Value = value;
-                        Debug.WriteLine($"Vita : {status.Value}");
                         break;
                     }
                 }

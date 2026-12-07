@@ -2,7 +2,7 @@ import '../assets/css/sleep-overlay.css'
 import { useEffect, useRef } from 'react';
 
 const EYE_OPEN = 90;
-const EYE_MIN = 24;
+const EYE_MIN = 40;
 const SMOOTH = 0.08;
 
 function targetOpen(intensity) {
