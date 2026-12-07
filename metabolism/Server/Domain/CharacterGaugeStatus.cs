@@ -7,7 +7,7 @@ namespace metabolism.Server.Domain
     {
         public Guid Id { get; set; }
         public GaugeDefinition Definition { get; }
-        public float Value { get; private set; }
+        public float Value { get; set; }
         public float Max { get; set; }
         public float DrainPerSecond { get; }
         public float RegenPerSecond { get; }

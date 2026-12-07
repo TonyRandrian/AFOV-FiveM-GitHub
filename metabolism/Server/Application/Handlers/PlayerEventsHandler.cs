@@ -65,5 +65,10 @@ namespace metabolism.Server.Application.Handlers
         {
             _consumables.GiveConsumable(player.Handle, consumableId, quantity);
         }
+
+        public void SetSleep([FromSource] Player player, int value)
+        {
+            _gauges.SetSleep(player.Handle, value);
+        }
     }
 }

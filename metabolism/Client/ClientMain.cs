@@ -26,6 +26,13 @@ namespace metabolism.Client
         private int _pendingInterval = 0;
         private bool _isAnimationBlocked = false;
         private const int DrownDeathDurationMs = 3000;
+        private float _targetSleepEffect = 0f;
+        private float _currentSleepEffect = 0f;
+        private bool _sleepTimecycleActive = false;
+        private const string SleepTimecycleModifier = "hud_def_blur";
+        private const float SleepEffectEpsilon = 0.01f;
+        private const float SleepLerpSpeed = 0.05f;
+
 
         public ClientMain()
         {
@@ -47,6 +54,8 @@ namespace metabolism.Client
                 new Action<string, string, string, string, string, int>(OnAnimationUpdated);
             EventHandlers[Events.UPDATE_CONSUMABLES] +=
                 new Action<string>(OnConsumablesUpdated);
+            EventHandlers[Events.UPDATE_SLEEP_EFFECT] +=
+                new Action<float>(OnSleepEffectUpdated);
 
             RegisterNuiCallbackType("useConsumable");
             RegisterNuiCallbackType("closeHealMenu");
@@ -68,6 +77,16 @@ namespace metabolism.Client
                 int quantity = args.Count > 1 ? Convert.ToInt32(args[1]) : 1;
 
                 TriggerServerEvent(Events.GIVE_CONSUMABLE, consumableId, quantity);
+            }), false);
+
+            RegisterCommand("sleep", new Action<string, List<object>, string>((source, args, raw) =>
+            {
+                if (args.Count < 1)
+                    return;
+
+                int value = Convert.ToInt32(args[0]);
+                
+                TriggerServerEvent(Events.SET_SLEEP, value);
             }), false);
         }
 
@@ -325,6 +344,7 @@ namespace metabolism.Client
             int ped = Game.PlayerPed.Handle;
 
             ResetAnimationState();
+            ResetSleepEffect();
 
             if (IsEntityInWater(ped))
             {
@@ -378,6 +398,7 @@ namespace metabolism.Client
         {
             int ped = Game.PlayerPed.Handle;
             ResetAnimationState();
+            ResetSleepEffect();
             ClearPedTasksImmediately(ped);
             ResetPedMovementClipset(ped, 0f);
 
@@ -396,6 +417,23 @@ namespace metabolism.Client
             SetPedMaxTimeInWater(ped, 999999f);
 
             TriggerServerEvent(Events.PLAYER_RESPAWNED);
+        }
+
+        private void OnSleepEffectUpdated(float intensity)
+        {
+            _targetSleepEffect = Math.Max(0f, Math.Min(1f, intensity));
+        }
+
+        private void ResetSleepEffect()
+        {
+            _targetSleepEffect = 0f;
+            _currentSleepEffect = 0f;
+
+            if (_sleepTimecycleActive)
+            {
+                ClearTimecycleModifier();
+                _sleepTimecycleActive = false;
+            }
         }
 
         private void OnBodyPartUpdated(string bodyPartJson)
@@ -472,6 +510,38 @@ namespace metabolism.Client
             }
 
             return Task.FromResult(0);
+        }
+
+        [Tick]
+        public async Task OnSleepEffectTick()
+        {
+            await Delay(0);
+
+            _currentSleepEffect += (_targetSleepEffect - _currentSleepEffect) * SleepLerpSpeed;
+
+            bool shouldBeOff = _targetSleepEffect <= 0f
+                && _currentSleepEffect < SleepEffectEpsilon;
+
+            if (shouldBeOff)
+            {
+                _currentSleepEffect = 0f;
+
+                if (_sleepTimecycleActive)
+                {
+                    ClearTimecycleModifier();
+                    _sleepTimecycleActive = false;
+                }
+
+                return;
+            }
+
+            if (!_sleepTimecycleActive)
+            {
+                SetTimecycleModifier(SleepTimecycleModifier);
+                _sleepTimecycleActive = true;
+            }
+
+            SetTimecycleModifierStrength(_currentSleepEffect);
         }
 
         [Tick]

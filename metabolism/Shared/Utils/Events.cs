@@ -16,4 +16,6 @@ public static class Events
     public const string UPDATE_CONSUMABLES = "metabolism:updateConsumables";
     public const string USE_CONSUMABLE = "metabolism:useConsumable";
     public const string GIVE_CONSUMABLE = "metabolism:giveConsumable";
+    public const string UPDATE_SLEEP_EFFECT = "metabolism:updateSleepEffect";
+    public const string SET_SLEEP = "metabolism:setSleep";
 }

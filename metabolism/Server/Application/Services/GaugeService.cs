@@ -1,9 +1,9 @@
-﻿using metabolism.Server.Application.Interfaces;
+﻿using CitizenFX.Core;
+using metabolism.Server.Application.Interfaces;
 using metabolism.Server.Application.Utils;
 using metabolism.Server.Domain;
 using metabolism.Shared;
 using System;
-using System.Diagnostics;
 
 namespace metabolism.Server.Application.Services
 {
@@ -13,18 +13,21 @@ namespace metabolism.Server.Application.Services
         private readonly IClientNotifier _notifier;
         private readonly RestrictionService _restrictions;
         private readonly AnimationService _animations;
+        private readonly SleepEffectService _sleepEffects;
 
 
         public GaugeService(
             PlayerRegistry registry,
             IClientNotifier notifier,
             RestrictionService restrictions,
-            AnimationService animations)
+            AnimationService animations,
+            SleepEffectService sleepEffects)
         {
             _registry = registry;
             _notifier = notifier;
             _restrictions = restrictions;
             _animations = animations;
+            _sleepEffects = sleepEffects;
         }
 
         public void SetActivity(string handle, PlayerActivity activity)
@@ -48,6 +51,7 @@ namespace metabolism.Server.Application.Services
                     _notifier.SendGauges(state);
                     _restrictions.Refresh(state);
                     _animations.Refresh(state);
+                    _sleepEffects.Refresh(state);
                 }
                 catch (Exception ex)
                 {
@@ -90,6 +94,26 @@ namespace metabolism.Server.Application.Services
                     return activity.HasFlag(PlayerActivity.Sprinting);
                 default:
                     return false;
+            }
+        }
+
+        public void SetSleep(string handle, int value)
+        {
+            Debug.WriteLine($"Tonga ato player : {handle}, value : {value}" );
+            if (_registry.TryGet(handle, out PlayerState state))
+            {
+                Debug.WriteLine("Hita ilay player");
+                foreach (CharacterGaugeStatus status in state.Gauges)
+                {
+                    if (status.Definition.Name == "Sleep")
+                    {
+                        status.Value = value;
+                        Debug.WriteLine($"Vita : {status.Value}");
+                        break;
+                    }
+                }
+
+                _notifier.SendGauges(state);
             }
         }
     }

@@ -106,5 +106,10 @@ namespace metabolism.Server.Infrastructure.Network
             string json = JsonConvert.SerializeObject(items);
             state.Player.TriggerEvent(Events.UPDATE_CONSUMABLES, json);
         }
+
+        public void SendSleepEffect(PlayerState state, float intensity)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_SLEEP_EFFECT, intensity);
+        }
     }
 }

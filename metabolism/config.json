@@ -70,7 +70,7 @@
     "DefaultMaxValue": 100.0,
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 0.0,
-    "DefaultVariationDrain": 0.02,
+    "DefaultVariationDrain": 1,
     "DisplayType": "Hidden"
   },
   {

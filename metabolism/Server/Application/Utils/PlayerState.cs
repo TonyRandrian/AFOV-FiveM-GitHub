@@ -11,7 +11,7 @@ namespace metabolism.Server.Application.Utils
         public Player Player { get; }
         public Character Character { get; }
         public CharacterHealthStatus Health { get; }
-        public IReadOnlyList<CharacterGaugeStatus> Gauges { get; }
+        public List<CharacterGaugeStatus> Gauges { get; }
         public IReadOnlyList<BodyPartCharacterStatus> BodyPartsStatus { get; }
         public PlayerActivity Activity { get; set; } = PlayerActivity.None;
         public Dictionary<string, int> Consumables { get; } = new Dictionary<string, int>();
@@ -20,7 +20,7 @@ namespace metabolism.Server.Application.Utils
         public PlayerState(
             Player player, 
             Character character, 
-            IReadOnlyList<CharacterGaugeStatus> gauges, 
+            List<CharacterGaugeStatus> gauges, 
             IReadOnlyList<BodyPartCharacterStatus> bodyParts)
         {
             Player = player;
