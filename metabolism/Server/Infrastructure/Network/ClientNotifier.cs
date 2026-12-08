@@ -111,5 +111,15 @@ namespace metabolism.Server.Infrastructure.Network
         {
             state.Player.TriggerEvent(Events.UPDATE_SLEEP_EFFECT, intensity);
         }
+
+        public void SendMobility(PlayerState state, float speedRate, bool overloaded)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_MOBILITY, speedRate, overloaded);
+        }
+
+        public void SendClimbRate(PlayerState state, float animRate)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_CLIMB_RATE, animRate);
+        }
     }
 }

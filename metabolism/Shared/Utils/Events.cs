@@ -18,4 +18,10 @@ public static class Events
     public const string GIVE_CONSUMABLE = "metabolism:giveConsumable";
     public const string UPDATE_SLEEP_EFFECT = "metabolism:updateSleepEffect";
     public const string SET_SLEEP = "metabolism:setSleep";
+    public const string UPDATE_MOBILITY = "metabolism:updateMobility";
+    public const string UPDATE_CLIMB_RATE = "metabolism:updateClimbRate";
+    public const string SET_WEIGHT = "metabolism:setWeight";
+    public const string PLAYER_JUMPED = "metabolism:playerJumped";
+    public const string PLAYER_CLIMB_STARTED = "metabolism:playerClimbStarted";
+    public const string SET_STAT = "metabolism:setStat";
 }

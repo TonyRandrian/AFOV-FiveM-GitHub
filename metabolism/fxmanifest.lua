@@ -8,6 +8,8 @@ file 'Client/bin/Release/**/publish/*.dll'
 files {
     'config.json',
     'UI/dist/index.html',
+    'characteristics.json',
+    'mobility.json',
     'UI/dist/**/*'
 }
 
