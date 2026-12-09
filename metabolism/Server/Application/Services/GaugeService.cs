@@ -4,6 +4,7 @@ using metabolism.Server.Application.Utils;
 using metabolism.Server.Domain;
 using metabolism.Shared;
 using System;
+using System.Linq;
 
 namespace metabolism.Server.Application.Services
 {
@@ -14,6 +15,7 @@ namespace metabolism.Server.Application.Services
         private readonly RestrictionService _restrictions;
         private readonly AnimationService _animations;
         private readonly SleepEffectService _sleepEffects;
+        private readonly MovementSpeedService _movementSpeed;
 
 
         public GaugeService(
@@ -21,13 +23,15 @@ namespace metabolism.Server.Application.Services
             IClientNotifier notifier,
             RestrictionService restrictions,
             AnimationService animations,
-            SleepEffectService sleepEffects)
+            SleepEffectService sleepEffects,
+            MovementSpeedService movementSpeed)
         {
             _registry = registry;
             _notifier = notifier;
             _restrictions = restrictions;
             _animations = animations;
             _sleepEffects = sleepEffects;
+            _movementSpeed = movementSpeed;
         }
 
         public void SetActivity(string handle, PlayerActivity activity)
@@ -52,6 +56,7 @@ namespace metabolism.Server.Application.Services
                     _restrictions.Refresh(state);
                     _animations.Refresh(state);
                     _sleepEffects.Refresh(state);
+                    _movementSpeed.Refresh(state);
                 }
                 catch (Exception ex)
                 {
@@ -112,6 +117,25 @@ namespace metabolism.Server.Application.Services
 
                 _notifier.SendGauges(state);
             }
+        }
+
+        // for test
+        public void SetGauge(string handle, string name, float value)
+        {
+            if (!_registry.TryGet(handle, out PlayerState state))
+                return;
+
+            CharacterGaugeStatus gauge = state.Gauges
+                .FirstOrDefault(g => string.Equals(g.Definition.Name, name, StringComparison.OrdinalIgnoreCase));
+
+            if (gauge == null)
+            {
+                Debug.WriteLine($"[Metabolism] Unknown gauge : {name}");
+                return;
+            }
+
+            gauge.Value = Math.Max(gauge.Definition.DefaultMinValue, Math.Min(gauge.Max, value));
+            _notifier.SendGauges(state);
         }
     }
 }

@@ -47,7 +47,8 @@
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 0.0,
     "DefaultVariationDrain": 0.05,
-    "DisplayType": "Hidden"
+    "DisplayType": "Hidden",
+    "SpeedPenaltyCoef": 0.3
   },
   {
     "Id": "00000000-0000-0000-0000-000000000005",
@@ -59,7 +60,8 @@
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 0.0,
     "DefaultVariationDrain": 0.06,
-    "DisplayType": "Hidden"
+    "DisplayType": "Hidden",
+    "SpeedPenaltyCoef": 0.3
   },
   {
     "Id": "00000000-0000-0000-0000-000000000006",
@@ -71,7 +73,8 @@
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 0.0,
     "DefaultVariationDrain": 0.02,
-    "DisplayType": "Hidden"
+    "DisplayType": "Hidden",
+    "SpeedPenaltyCoef": 0.4
   },
   {
     "Id": "00000000-0000-0000-0000-000000000007",

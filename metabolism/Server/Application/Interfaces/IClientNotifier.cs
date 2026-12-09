@@ -15,5 +15,6 @@ namespace metabolism.Server.Application.Interfaces
         void SendAnimation(PlayerState state, AnimationRule animation);
         void SendConsumables(PlayerState state, IReadOnlyList<ConsumableStateDto> items);
         void SendSleepEffect(PlayerState state, float intensity);
+        void SendMovementSpeed(PlayerState state, float multiplier);
     }
 }

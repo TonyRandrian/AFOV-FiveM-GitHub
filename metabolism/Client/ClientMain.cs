@@ -32,6 +32,7 @@ namespace metabolism.Client
         private const string SleepTimecycleModifier = "hud_def_blur";
         private const float SleepEffectEpsilon = 0.01f;
         private const float SleepLerpSpeed = 0.05f;
+        private float _movementSpeedMultiplier = 1f;
 
 
         public ClientMain()
@@ -56,6 +57,8 @@ namespace metabolism.Client
                 new Action<string>(OnConsumablesUpdated);
             EventHandlers[Events.UPDATE_SLEEP_EFFECT] +=
                 new Action<float>(OnSleepEffectUpdated);
+            EventHandlers[Events.UPDATE_MOVEMENT_SPEED] +=
+                new Action<float>(OnMovementSpeedUpdated);
 
             RegisterNuiCallbackType("useConsumable");
             RegisterNuiCallbackType("closeHealMenu");
@@ -85,8 +88,25 @@ namespace metabolism.Client
                     return;
 
                 int value = Convert.ToInt32(args[0]);
-                
+
                 TriggerServerEvent(Events.SET_SLEEP, value);
+            }), false);
+           
+            RegisterCommand("setgauge", new Action<string, List<object>, string>((source, args, raw) =>
+            {
+                if (args.Count < 2)
+                    return;
+
+                string name = args[0].ToString();
+
+                if (float.TryParse(
+                        args[1].ToString(),
+                        System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out float gaugeValue))
+                {
+                    TriggerServerEvent(Events.SET_GAUGE, name, gaugeValue);
+                }
             }), false);
         }
 
@@ -129,6 +149,11 @@ namespace metabolism.Client
         private void OnRestrictionsUpdated(int restrictions)
         {
             _restrictions = (ActionRestriction)restrictions;
+        }
+
+        private void OnMovementSpeedUpdated(float multiplier)
+        {
+            _movementSpeedMultiplier = Math.Max(0f, Math.Min(1f, multiplier));
         }
 
         private async void OnAnimationUpdated(
@@ -513,10 +538,13 @@ namespace metabolism.Client
                 DisableControlAction(0, 257, true);
             }
 
+            // global movement speed: applied every frame (the native resets each frame)
+            float moveRate = _movementSpeedMultiplier;
+
             if (_restrictions.HasFlag(ActionRestriction.SLOW_MOVEMENT))
-            {
-                SetPedMoveRateOverride(ped, 0.75f);
-            }
+                moveRate = Math.Min(moveRate, 0.75f);
+
+            SetPedMoveRateOverride(ped, moveRate);
 
             return Task.FromResult(0);
         }

@@ -15,5 +15,6 @@ namespace metabolism.Server.Domain
         public GaugeVariationCondition VariationCondition { get; set; }
         public GaugeDisplayTypeEnum DisplayType { get; set; }
         public float RegenDelay { get; set; } = 0f;
+        public float SpeedPenaltyCoef { get; set; } = 0f;
     }
 }

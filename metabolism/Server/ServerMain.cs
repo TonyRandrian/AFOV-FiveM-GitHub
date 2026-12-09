@@ -37,7 +37,8 @@ namespace metabolism.Server
             RestrictionService restrictions = new RestrictionService(notifier, restrictionConfig, gaugeRestrictionConfig);
             AnimationService animations = new AnimationService(notifier, animationConfig);
             SleepEffectService sleepEffect = new SleepEffectService(notifier);
-            _gauges = new GaugeService(registry, notifier, restrictions, animations, sleepEffect);
+            MovementSpeedService movementSpeed = new MovementSpeedService(notifier);
+            _gauges = new GaugeService(registry, notifier, restrictions, animations, sleepEffect, movementSpeed);
             BodyPartService bodyParts = new BodyPartService(
                 registry,
                 notifier,
@@ -58,6 +59,7 @@ namespace metabolism.Server
             EventHandlers[Events.USE_CONSUMABLE] += new Action<Player, string, string>(handler.OnUseConsumable);
             EventHandlers[Events.GIVE_CONSUMABLE] += new Action<Player, string, int>(handler.OnGiveConsumable);
             EventHandlers[Events.SET_SLEEP] += new Action<Player, int>(handler.SetSleep);
+            EventHandlers[Events.SET_GAUGE] += new Action<Player, string, float>(handler.SetGauge);
 
             Debug.WriteLine("[Metabolism] Script started");
         }

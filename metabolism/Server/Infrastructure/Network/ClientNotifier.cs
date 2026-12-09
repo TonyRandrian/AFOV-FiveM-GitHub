@@ -111,5 +111,10 @@ namespace metabolism.Server.Infrastructure.Network
         {
             state.Player.TriggerEvent(Events.UPDATE_SLEEP_EFFECT, intensity);
         }
+
+        public void SendMovementSpeed(PlayerState state, float multiplier)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_MOVEMENT_SPEED, multiplier);
+        }
     }
 }

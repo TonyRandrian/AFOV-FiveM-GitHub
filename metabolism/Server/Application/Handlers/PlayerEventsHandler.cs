@@ -70,5 +70,10 @@ namespace metabolism.Server.Application.Handlers
         {
             _gauges.SetSleep(player.Handle, value);
         }
+
+        public void SetGauge([FromSource] Player player, string name, float value)
+        {
+            _gauges.SetGauge(player.Handle, name, value);
+        }
     }
 }
