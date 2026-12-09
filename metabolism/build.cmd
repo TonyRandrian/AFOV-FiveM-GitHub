@@ -18,8 +18,6 @@ copy /y restrictions.json dist
 copy /y animations.json dist
 copy /y consumables.json dist
 copy /y gauge-restrictions.json dist
-copy /y characteristics.json dist
-copy /y mobility.json dist
 
 xcopy /y /e Client\bin\Release\net452\publish dist\Client\bin\Release\net452\publish\
 xcopy /y /e Server\bin\Release\netstandard2.0\publish dist\Server\bin\Release\netstandard2.0\publish\

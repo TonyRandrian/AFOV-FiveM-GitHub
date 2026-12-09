@@ -12,21 +12,19 @@ namespace metabolism.Server.Application.Handlers
         private readonly GaugeService _gauges;
         private readonly BodyPartService _bodyParts;
         private readonly ConsumableService _consumables;
-        private readonly MobilityService _mobility;
 
 
         public PlayerEventsHandler(
             PlayerSessionService sessions,
             GaugeService gauges,
             BodyPartService bodyParts,
-            ConsumableService consumables,
-            MobilityService mobility)
+            ConsumableService consumables
+            )
         {
             _sessions = sessions;
             _gauges = gauges;
             _bodyParts = bodyParts;
             _consumables = consumables;
-            _mobility = mobility;
         }
 
         public void OnJoined([FromSource] Player player)
@@ -71,28 +69,6 @@ namespace metabolism.Server.Application.Handlers
         public void SetSleep([FromSource] Player player, int value)
         {
             _gauges.SetSleep(player.Handle, value);
-        }
-
-        public void SetWeight([FromSource] Player player, float value)
-        {
-            _mobility.SetWeight(player.Handle, value);
-        }
-
-        public void OnPlayerJumped([FromSource] Player player)
-        {
-            _mobility.HandleJump(player.Handle);
-        }
-
-        public void OnPlayerClimbStarted([FromSource] Player player)
-        {
-            _mobility.HandleClimbStart(player.Handle);
-        }
-
-        public void SetStat([FromSource] Player player, string name, float value)
-        {
-            // try a gauge first (Sleep, Hunger, Thirst, Stamina...), then a characteristic
-            if (!_gauges.SetGauge(player.Handle, name, value))
-                _mobility.SetCharacteristic(player.Handle, name, value);
         }
     }
 }

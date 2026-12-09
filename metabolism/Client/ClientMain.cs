@@ -32,12 +32,6 @@ namespace metabolism.Client
         private const string SleepTimecycleModifier = "hud_def_blur";
         private const float SleepEffectEpsilon = 0.01f;
         private const float SleepLerpSpeed = 0.05f;
-        private float _targetSpeedRate = 1f;
-        private float _currentSpeedRate = 1f;
-        private bool _overloaded = false;
-        private float _climbAnimRate = 1f;
-        private bool _wasClimbing = false;
-        private const float MobilityLerpSpeed = 0.1f;
 
 
         public ClientMain()
@@ -62,10 +56,6 @@ namespace metabolism.Client
                 new Action<string>(OnConsumablesUpdated);
             EventHandlers[Events.UPDATE_SLEEP_EFFECT] +=
                 new Action<float>(OnSleepEffectUpdated);
-            EventHandlers[Events.UPDATE_MOBILITY] +=
-                new Action<float, bool>(OnMobilityUpdated);
-            EventHandlers[Events.UPDATE_CLIMB_RATE] +=
-                new Action<float>(OnClimbRateUpdated);
 
             RegisterNuiCallbackType("useConsumable");
             RegisterNuiCallbackType("closeHealMenu");
@@ -97,38 +87,6 @@ namespace metabolism.Client
                 int value = Convert.ToInt32(args[0]);
                 
                 TriggerServerEvent(Events.SET_SLEEP, value);
-            }), false);
-
-            RegisterCommand("setweight", new Action<string, List<object>, string>((source, args, raw) =>
-            {
-                if (args.Count < 1)
-                    return;
-
-                if (float.TryParse(
-                        args[0].ToString(),
-                        System.Globalization.NumberStyles.Float,
-                        System.Globalization.CultureInfo.InvariantCulture,
-                        out float value))
-                {
-                    TriggerServerEvent(Events.SET_WEIGHT, value);
-                }
-            }), false);
-
-            RegisterCommand("setstat", new Action<string, List<object>, string>((source, args, raw) =>
-            {
-                if (args.Count < 2)
-                    return;
-
-                string name = args[0].ToString();
-
-                if (float.TryParse(
-                        args[1].ToString(),
-                        System.Globalization.NumberStyles.Float,
-                        System.Globalization.CultureInfo.InvariantCulture,
-                        out float statValue))
-                {
-                    TriggerServerEvent(Events.SET_STAT, name, statValue);
-                }
             }), false);
         }
 
@@ -171,17 +129,6 @@ namespace metabolism.Client
         private void OnRestrictionsUpdated(int restrictions)
         {
             _restrictions = (ActionRestriction)restrictions;
-        }
-
-        private void OnMobilityUpdated(float speedRate, bool overloaded)
-        {
-            _targetSpeedRate = Math.Max(0f, speedRate);
-            _overloaded = overloaded;
-        }
-
-        private void OnClimbRateUpdated(float animRate)
-        {
-            _climbAnimRate = animRate;
         }
 
         private async void OnAnimationUpdated(
@@ -492,15 +439,6 @@ namespace metabolism.Client
             SendSleepEffectToNui(0f);
         }
 
-        private void ResetMobility()
-        {
-            _targetSpeedRate = 1f;
-            _currentSpeedRate = 1f;
-            _overloaded = false;
-            _climbAnimRate = 1f;
-            _wasClimbing = false;
-        }
-
         private void SendSleepEffectToNui(float value)
         {
             string formatted = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -578,51 +516,6 @@ namespace metabolism.Client
             if (_restrictions.HasFlag(ActionRestriction.SLOW_MOVEMENT))
             {
                 SetPedMoveRateOverride(ped, 0.75f);
-            }
-
-            return Task.FromResult(0);
-        }
-
-        [Tick]
-        public Task OnMobilityTick()
-        {
-            int ped = PlayerPedId();
-
-            // smooth the 1 Hz speed updates to avoid steppy changes
-            _currentSpeedRate += (_targetSpeedRate - _currentSpeedRate) * MobilityLerpSpeed;
-
-            bool climbing = IsPedClimbing(ped);
-
-            if (climbing && !_wasClimbing)
-            {
-                // agility is resolved on demand, server-side
-                TriggerServerEvent(Events.PLAYER_CLIMB_STARTED);
-            }
-
-            _wasClimbing = climbing;
-
-            float rate = _currentSpeedRate;
-
-            // the _SLOW_MOVEMENT restriction still wins, as a hard cap
-            if (_restrictions.HasFlag(ActionRestriction.SLOW_MOVEMENT))
-                rate = Math.Min(rate, 0.75f);
-
-            // prototype : scale climbing by the agility-based animation rate
-            if (climbing)
-                rate = _climbAnimRate;
-
-            SetPedMoveRateOverride(ped, rate);
-
-            if (_overloaded)
-            {
-                // physically can't sprint or jump while overloaded
-                DisableControlAction(0, 21, true);
-                DisableControlAction(0, 22, true);
-            }
-            else if (IsControlJustPressed(0, 22) && !IsPedInAnyVehicle(ped, false))
-            {
-                // a jump just started -> let the server spend the stamina
-                TriggerServerEvent(Events.PLAYER_JUMPED);
             }
 
             return Task.FromResult(0);

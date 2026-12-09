@@ -28,19 +28,16 @@ namespace metabolism.Server
             JsonAnimationConfigProvider animationConfig = new JsonAnimationConfigProvider(resourceName);
             JsonConsumableConfigProvider consumableConfig = new JsonConsumableConfigProvider(resourceName);
             JsonGaugeRestrictionConfigProvider gaugeRestrictionConfig = new JsonGaugeRestrictionConfigProvider(resourceName);
-            JsonCharacteristicConfigProvider characteristicConfig = new JsonCharacteristicConfigProvider(resourceName);
-            JsonMobilityConfigProvider mobilityConfig = new JsonMobilityConfigProvider(resourceName);
 
             PlayerRegistry registry = new PlayerRegistry();
             ClientNotifier notifier = new ClientNotifier();
             BoneBodyPartMapper boneMapper = new BoneBodyPartMapper();
 
-            PlayerSessionService sessions = new PlayerSessionService(gaugeConfig, bodyPartConfig, characteristicConfig, registry, notifier);
+            PlayerSessionService sessions = new PlayerSessionService(gaugeConfig, bodyPartConfig, registry, notifier);
             RestrictionService restrictions = new RestrictionService(notifier, restrictionConfig, gaugeRestrictionConfig);
             AnimationService animations = new AnimationService(notifier, animationConfig);
             SleepEffectService sleepEffect = new SleepEffectService(notifier);
-            MobilityService mobility = new MobilityService(registry, notifier, mobilityConfig);
-            _gauges = new GaugeService(registry, notifier, restrictions, animations, sleepEffect, mobility);
+            _gauges = new GaugeService(registry, notifier, restrictions, animations, sleepEffect);
             BodyPartService bodyParts = new BodyPartService(
                 registry,
                 notifier,
@@ -51,7 +48,7 @@ namespace metabolism.Server
             _drowning = new DrowningService(registry, bodyParts);
             ConsumableService consumables = new ConsumableService(registry, notifier, restrictions, animations, consumableConfig);
 
-            PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables, mobility);
+            PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables);
 
             EventHandlers[Events.PLAYER_JOINED] += new Action<Player>(handler.OnJoined);
             EventHandlers[Events.PLAYER_DROPPED] += new Action<Player>(handler.OnDropped);
@@ -61,7 +58,6 @@ namespace metabolism.Server
             EventHandlers[Events.USE_CONSUMABLE] += new Action<Player, string, string>(handler.OnUseConsumable);
             EventHandlers[Events.GIVE_CONSUMABLE] += new Action<Player, string, int>(handler.OnGiveConsumable);
             EventHandlers[Events.SET_SLEEP] += new Action<Player, int>(handler.SetSleep);
-            EventHandlers[Events.SET_STAT] += new Action<Player, string, float>(handler.SetStat);
 
             Debug.WriteLine("[Metabolism] Script started");
         }

@@ -11,7 +11,6 @@ namespace metabolism.Server.Application.Services
     {
         private readonly IReadOnlyList<GaugeDefinition> _gaugeDefinitions;
         private readonly IReadOnlyList<BodyPartDefinition> _bodyPartDefinitions;
-        private readonly IReadOnlyList<CharacteristicDefinition> _characteristicDefinitions;
         private readonly PlayerRegistry _registry;
         private readonly IClientNotifier _notifier;
 
@@ -19,13 +18,11 @@ namespace metabolism.Server.Application.Services
         public PlayerSessionService(
             IGaugeConfigProvider gaugeConfigProvider,
             IBodyPartConfigProvider bodyPartConfigProvider,
-            ICharacteristicsConfigProvider characteristicsConfigProvider,
             PlayerRegistry registry,
             IClientNotifier notifier)
         {
             _gaugeDefinitions = gaugeConfigProvider.LoadGauges();
             _bodyPartDefinitions = bodyPartConfigProvider.LoadBodyParts();
-            _characteristicDefinitions = characteristicsConfigProvider.LoadCharacteristics();
             _registry = registry;
             _notifier = notifier;
         }
@@ -44,21 +41,11 @@ namespace metabolism.Server.Application.Services
                 .Select(definition => new CharacterGaugeStatus(definition))
                 .ToList();
 
-            List<CharacterCharacteristic> characteristics = _characteristicDefinitions
-                .Select(definition => new CharacterCharacteristic
-                {
-                    Character = character,
-                    Characteristic = new Characteristic { Name = definition.Name },
-                    MaxValue = definition.MaxValue,
-                    ActualValue = definition.InitialActualValue
-                })
-                .ToList();
-
             List<BodyPartCharacterStatus> bodyParts = _bodyPartDefinitions
                 .Select(definition => new BodyPartCharacterStatus(definition))
                 .ToList();
 
-            PlayerState state = new PlayerState(player, character, gauges, characteristics, bodyParts);
+            PlayerState state = new PlayerState(player, character, gauges, bodyParts);
             _registry.Add(state);
             _notifier.SendBodyParts(state);
             Debug.WriteLine($"[Metabolism] Player registered : {player.Name}");
