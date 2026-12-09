@@ -116,5 +116,10 @@ namespace metabolism.Server.Infrastructure.Network
         {
             state.Player.TriggerEvent(Events.UPDATE_MOVEMENT_SPEED, multiplier);
         }
+
+        public void SendFlyEffect(PlayerState state, float intensity)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_FLY_EFFECT, intensity);
+        }
     }
 }

@@ -20,4 +20,5 @@ public static class Events
     public const string SET_SLEEP = "metabolism:setSleep";
     public const string UPDATE_MOVEMENT_SPEED = "metabolism:updateMovementSpeed";
     public const string SET_GAUGE = "metabolism:setGauge";
+    public const string UPDATE_FLY_EFFECT = "metabolism:updateFlyEffect";
 }

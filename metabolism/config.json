@@ -81,7 +81,7 @@
     "Name": "Hygiene",
     "VariationCondition": "ALWAYS",
     "UpperCriticalThreshold": null,
-    "LowerCriticalThreshold": 10.0,
+    "LowerCriticalThreshold": 30.0,
     "DefaultMaxValue": 100.0,
     "DefaultMinValue": 0.0,
     "DefaultVariationRegen": 0.0,

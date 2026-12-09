@@ -16,6 +16,7 @@ namespace metabolism.Server.Application.Services
         private readonly AnimationService _animations;
         private readonly SleepEffectService _sleepEffects;
         private readonly MovementSpeedService _movementSpeed;
+        private readonly FlyEffectService _flyEffects;
 
 
         public GaugeService(
@@ -24,7 +25,8 @@ namespace metabolism.Server.Application.Services
             RestrictionService restrictions,
             AnimationService animations,
             SleepEffectService sleepEffects,
-            MovementSpeedService movementSpeed)
+            MovementSpeedService movementSpeed,
+            FlyEffectService flyEffects)
         {
             _registry = registry;
             _notifier = notifier;
@@ -32,6 +34,7 @@ namespace metabolism.Server.Application.Services
             _animations = animations;
             _sleepEffects = sleepEffects;
             _movementSpeed = movementSpeed;
+            _flyEffects = flyEffects;
         }
 
         public void SetActivity(string handle, PlayerActivity activity)
@@ -57,6 +60,7 @@ namespace metabolism.Server.Application.Services
                     _animations.Refresh(state);
                     _sleepEffects.Refresh(state);
                     _movementSpeed.Refresh(state);
+                    _flyEffects.Refresh(state);
                 }
                 catch (Exception ex)
                 {
