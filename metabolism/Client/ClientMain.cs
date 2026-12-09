@@ -33,6 +33,7 @@ namespace metabolism.Client
         private const float SleepEffectEpsilon = 0.01f;
         private const float SleepLerpSpeed = 0.05f;
         private float _movementSpeedMultiplier = 1f;
+        private const float ClimbBlockThreshold = 0.5f;
 
 
         public ClientMain()
@@ -154,6 +155,21 @@ namespace metabolism.Client
         private void OnMovementSpeedUpdated(float multiplier)
         {
             _movementSpeedMultiplier = Math.Max(0f, Math.Min(1f, multiplier));
+        }
+
+        private void ApplyClimbBlock(int ped, float moveRate)
+        {
+            bool tooWeak = moveRate < ClimbBlockThreshold;
+
+            // reset flags only last one frame: they must be set every frame
+            if (tooWeak)
+            {
+                SetPedResetFlag(ped, 47, true);  // DisablePlayerVaulting (climb / vault)
+                SetPedResetFlag(ped, 102, true); // DisablePlayerAutoVaulting
+            }
+
+            // config flag persists on the ped: set it both ways
+            SetPedConfigFlag(ped, 146, tooWeak); // DisableLadderClimbing
         }
 
         private async void OnAnimationUpdated(
@@ -304,7 +320,6 @@ namespace metabolism.Client
                 await Delay(Math.Max(interval, 1) * 1000);
             }
         }
-
 
         private async Task PlayAndWaitAnimation(
             int ped,
@@ -545,6 +560,7 @@ namespace metabolism.Client
                 moveRate = Math.Min(moveRate, 0.75f);
 
             SetPedMoveRateOverride(ped, moveRate);
+            ApplyClimbBlock(ped, moveRate);
 
             return Task.FromResult(0);
         }
