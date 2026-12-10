@@ -305,9 +305,27 @@ namespace metabolism.Client
 
             if (_pendingPlaybackType == "PERMANENT")
             {
+                // optional transition played once before the loop (e.g. collapsing to the ground)
+                bool hasTransition = !string.IsNullOrEmpty(_pendingAnimation)
+                    && !string.IsNullOrEmpty(_pendingEnterAnimation);
+
+                if (hasTransition)
+                {
+                    SplitClip(_pendingEnterAnimation, _pendingDictionary, out string enterDictionary, out string enterClip);
+
+                    if (await LoadAnimDict(enterDictionary))
+                    {
+                        await PlayClipAndHold(ped, enterDictionary, enterClip);
+
+                        // another animation was requested during the transition
+                        if (generation != _animationGeneration)
+                            return;
+                    }
+                }
+
                 TaskPlayAnim(
                     ped, _pendingDictionary, animationName,
-                    8f, -8f, -1, 1, 0f,
+                    hasTransition ? 2f : 8f, -8f, -1, 1, 0f,   // slower blend after a transition: smoother
                     false, false, false
                 );
             }
@@ -588,6 +606,8 @@ namespace metabolism.Client
                 {
                     if (step.LoopMs > 0)
                         await PlayClipLooped(ped, AccidentAnimDict, step.Clip, step.LoopMs);
+                    else if (step.Clip != "exit")
+                        await PlayClipAndHold(ped, AccidentAnimDict, step.Clip);
                     else
                         await PlayClipAndWait(ped, AccidentAnimDict, step.Clip);
                 }
@@ -596,6 +616,23 @@ namespace metabolism.Client
             {
                 // hand control back to the gauge/injury animation system
                 _isAccidentPlaying = false;
+            }
+        }
+
+        // "dictionary/animation" -> both parts; a bare animation name uses the default dictionary
+        private static void SplitClip(string value, string defaultDictionary, out string dictionary, out string clip)
+        {
+            int slash = value.IndexOf('/');
+
+            if (slash > 0)
+            {
+                dictionary = value.Substring(0, slash);
+                clip = value.Substring(slash + 1);
+            }
+            else
+            {
+                dictionary = defaultDictionary;
+                clip = value;
             }
         }
 
@@ -624,6 +661,17 @@ namespace metabolism.Client
         {
             TaskPlayAnim(ped, dictionary, clip, 8f, -8f, durationMs, 1, 0f, false, false, false);
             await Delay(durationMs);
+        }
+
+        // plays a clip once and keeps its last frame instead of returning to the default (standing) pose,
+        // so that the next animation blends from where this one ended
+        private async Task PlayClipAndHold(int ped, string dictionary, string clip)
+        {
+            TaskPlayAnim(ped, dictionary, clip, 8f, -8f, -1, 2, 0f, false, false, false); // 2 = hold last frame
+
+            // a held clip never stops "playing": wait for its duration instead
+            int durationMs = (int)(GetAnimDuration(dictionary, clip) * 1000f);
+            await Delay(durationMs > 0 ? durationMs : 3000);
         }
 
         // plays a clip once and waits for its end (10 s safety limit)
