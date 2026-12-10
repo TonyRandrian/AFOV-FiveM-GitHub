@@ -41,6 +41,7 @@
     "BodyPart": "TORSO",
     "State": "DISABLED",
     "Dictionary": "combat@damage@writheidle_a",
+    "EnterAnimation": "combat@damage@injured_pistol@to_writhe/variation_a",
     "Animation": "writhe_idle_c",
     "PlaybackType": "PERMANENT",
     "Priority": 95
