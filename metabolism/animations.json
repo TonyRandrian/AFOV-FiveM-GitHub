@@ -133,5 +133,29 @@
     "Interval": 30,
     "MovementClipset": "move_m@quick",
     "Priority": 40
+  },
+  {
+    "GaugeName": "Hunger",
+    "State": "CRITICAL",
+    "MovementClipset": "move_m@depressed@a",
+    "Priority": 45
+  },
+  {
+    "GaugeName": "Hunger",
+    "State": "DISABLED",
+    "MovementClipset": "move_m@depressed@a",
+    "Priority": 45
+  },
+  {
+    "GaugeName": "Thirst",
+    "State": "CRITICAL",
+    "MovementClipset": "move_m@depressed@a",
+    "Priority": 45
+  },
+  {
+    "GaugeName": "Thirst",
+    "State": "DISABLED",
+    "MovementClipset": "move_m@depressed@a",
+    "Priority": 45
   }
 ]

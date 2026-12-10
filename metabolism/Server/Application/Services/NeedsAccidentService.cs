@@ -1,8 +1,8 @@
-﻿using metabolism.Server.Application.Interfaces;
+﻿using CitizenFX.Core;
+using metabolism.Server.Application.Interfaces;
 using metabolism.Server.Application.Utils;
 using metabolism.Server.Domain;
 using System;
-using System.Diagnostics;
 using System.Linq;
 
 namespace metabolism.Server.Application.Services
