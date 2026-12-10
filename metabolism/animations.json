@@ -133,15 +133,5 @@
     "Interval": 30,
     "MovementClipset": "move_m@quick",
     "Priority": 40
-  },
-  {
-    "GaugeName": "Needs",
-    "State": "DISABLED",
-    "Dictionary": "misscarsteal4@toilet",
-    "Animation": "desperate_toilet_base_idle",
-    "PlaybackType": "PERIODIC",
-    "Interval": 30,
-    "MovementClipset": "move_m@quick",
-    "Priority": 40
   }
 ]

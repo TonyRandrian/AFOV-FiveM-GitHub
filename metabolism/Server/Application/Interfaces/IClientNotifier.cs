@@ -17,5 +17,6 @@ namespace metabolism.Server.Application.Interfaces
         void SendSleepEffect(PlayerState state, float intensity);
         void SendMovementSpeed(PlayerState state, float multiplier);
         void SendFlyEffect(PlayerState state, float intensity);
+        void BroadcastNeedsAccident(PlayerState state);
     }
 }

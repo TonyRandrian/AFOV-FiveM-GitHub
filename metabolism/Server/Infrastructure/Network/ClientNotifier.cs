@@ -1,4 +1,5 @@
-﻿using metabolism.Server.Application.Interfaces;
+﻿using CitizenFX.Core;
+using metabolism.Server.Application.Interfaces;
 using metabolism.Server.Application.Utils;
 using metabolism.Server.Domain;
 using metabolism.Shared;
@@ -120,6 +121,11 @@ namespace metabolism.Server.Infrastructure.Network
         public void SendFlyEffect(PlayerState state, float intensity)
         {
             state.Player.TriggerEvent(Events.UPDATE_FLY_EFFECT, intensity);
+        }
+
+        public void BroadcastNeedsAccident(PlayerState state)
+        {
+            BaseScript.TriggerClientEvent(Events.NEEDS_ACCIDENT, state.Handle);
         }
     }
 }

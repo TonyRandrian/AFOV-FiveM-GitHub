@@ -17,6 +17,7 @@ namespace metabolism.Server.Application.Services
         private readonly SleepEffectService _sleepEffects;
         private readonly MovementSpeedService _movementSpeed;
         private readonly FlyEffectService _flyEffects;
+        private readonly NeedsAccidentService _needsAccidents;
 
 
         public GaugeService(
@@ -26,7 +27,8 @@ namespace metabolism.Server.Application.Services
             AnimationService animations,
             SleepEffectService sleepEffects,
             MovementSpeedService movementSpeed,
-            FlyEffectService flyEffects)
+            FlyEffectService flyEffects,
+            NeedsAccidentService needsAccidents)
         {
             _registry = registry;
             _notifier = notifier;
@@ -35,6 +37,7 @@ namespace metabolism.Server.Application.Services
             _sleepEffects = sleepEffects;
             _movementSpeed = movementSpeed;
             _flyEffects = flyEffects;
+            _needsAccidents = needsAccidents;
         }
 
         public void SetActivity(string handle, PlayerActivity activity)
@@ -55,6 +58,7 @@ namespace metabolism.Server.Application.Services
                         continue;
 
                     UpdateGauges(state, deltaSeconds);
+                    _needsAccidents.Refresh(state);
                     _notifier.SendGauges(state);
                     _restrictions.Refresh(state);
                     _animations.Refresh(state);

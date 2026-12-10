@@ -39,7 +39,15 @@ namespace metabolism.Server
             SleepEffectService sleepEffect = new SleepEffectService(notifier);
             MovementSpeedService movementSpeed = new MovementSpeedService(notifier);
             FlyEffectService flyEffect = new FlyEffectService(notifier);
-            _gauges = new GaugeService(registry, notifier, restrictions, animations, sleepEffect, movementSpeed, flyEffect);
+            NeedsAccidentService needsAccident = new NeedsAccidentService(notifier);
+            _gauges = new GaugeService(registry,
+                notifier, 
+                restrictions, 
+                animations, 
+                sleepEffect, 
+                movementSpeed, 
+                flyEffect, 
+                needsAccident);
             BodyPartService bodyParts = new BodyPartService(
                 registry,
                 notifier,
