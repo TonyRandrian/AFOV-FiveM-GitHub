@@ -22,6 +22,7 @@
     "BodyPart": "HEAD",
     "State": "DISABLED",
     "Dictionary": "combat@damage@writheidle_a",
+    "EnterAnimation": "combat@damage@injured_pistol@to_writhe/variation_a",
     "Animation": "writhe_idle_a",
     "PlaybackType": "PERMANENT",
     "Priority": 100
