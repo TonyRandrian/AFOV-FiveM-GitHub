@@ -1,0 +1,263 @@
+/* ---------------- GTA style menu (interaction menu look) ---------------- */
+
+.gta-menu {
+    position: absolute;
+    top: 5vh;
+    left: 2.5vw;
+    width: var(--menu-width);
+    font-size: 1.15rem;
+}
+
+/* banner: title on a dark diagonal pattern */
+.gta-menu-banner {
+    position: relative;
+    height: 5.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 0.5rem, transparent 0.5rem 1rem),
+        linear-gradient(135deg, rgb(var(--banner-color, 160, 30, 30)) 0%, rgba(var(--banner-color, 160, 30, 30), 0.55) 100%);
+}
+
+.gta-menu-banner::after {
+    /* dark edge at the bottom, like the game banners */
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 35%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.45));
+}
+
+.gta-menu-title {
+    position: relative;
+    z-index: 1;
+    font-size: 3rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    text-shadow: 0.12rem 0.12rem 0 rgba(0, 0, 0, 0.6);
+}
+
+/* subtitle bar: blue uppercase text + counter */
+.gta-menu-subtitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 2.1rem;
+    padding: 0 0.7rem;
+    background: var(--black-90);
+    color: var(--menu-blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03rem;
+}
+
+.gta-menu-subtitle .counter {
+    color: var(--white);
+}
+
+.gta-menu-body {
+    background: var(--black-75);
+}
+
+/* ---------------- rows ---------------- */
+
+.gta-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: var(--menu-row-height);
+    padding: 0 0.7rem;
+    cursor: pointer;
+}
+
+.gta-menu-row .row-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+}
+
+.gta-menu-row .row-label {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gta-menu-row .row-right {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.gta-menu-row.is-selected {
+    background: var(--menu-selected-bg);
+    color: var(--menu-selected-text);
+}
+
+.gta-menu-row.is-disabled {
+    color: rgba(240, 240, 240, 0.35);
+}
+
+.gta-menu-row.is-selected.is-disabled {
+    color: rgba(15, 15, 15, 0.45);
+}
+
+/* "< value >" list item */
+.row-arrow {
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    opacity: 0;
+}
+
+.gta-menu-row.is-selected .row-arrow {
+    opacity: 1;
+}
+
+.row-arrow svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 3;
+}
+
+.gta-menu-separator {
+    height: 1.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black-90);
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08rem;
+}
+
+/* description under the menu */
+.gta-menu-description {
+    margin-top: 0.3rem;
+    padding: 0.5rem 0.7rem;
+    background: var(--black-75);
+    border-top: 0.2rem solid var(--black-90);
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+.gta-menu-description strong {
+    color: var(--menu-blue);
+    font-weight: 600;
+}
+
+/* ---------------- health panel (K) ---------------- */
+
+.health-panel .gta-menu-body {
+    padding: 0.8rem 0.9rem 0.9rem;
+}
+
+.health-panel-top {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.body-part-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 1rem;
+}
+
+.body-part-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 0.06rem solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 0.2rem;
+}
+
+.state-badge {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04rem;
+}
+
+.state-badge.is-healthy  { color: rgb(var(--state-healthy)); }
+.state-badge.is-injured  { color: rgb(var(--state-injured)); }
+.state-badge.is-critical { color: rgb(var(--state-critical)); animation: critical-flash 1.1s infinite; }
+.state-badge.is-disabled { color: rgb(var(--state-critical)); }
+
+.health-panel-needs {
+    margin-top: 0.9rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem 0.9rem;
+}
+
+.health-panel-needs .gauge-bar {
+    height: 0.4rem;
+}
+
+.health-panel-needs .gauge-icon {
+    width: 1.55rem;
+    height: 1.55rem;
+}
+
+/* ---------------- instructional buttons (bottom right) ---------------- */
+
+.instructional-buttons {
+    position: absolute;
+    right: 1.5vw;
+    bottom: 3vh;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem 0.4rem;
+    background: var(--black-60);
+    font-size: 1rem;
+}
+
+.instructional-button {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.4rem;
+}
+
+.key {
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.3rem;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    color: rgb(15, 15, 15);
+    border-radius: 0.15rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-shadow: none;
+}
+
+/* ---------------- heal menu: character preview ---------------- */
+
+.heal-preview {
+    position: absolute;
+    top: 5vh;
+    left: calc(2.5vw + var(--menu-width) + 0.8rem);
+    width: 11rem;
+    padding: 0.8rem 1rem 0.6rem;
+    background: var(--black-60);
+}
+
+.heal-preview-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04rem;
+}

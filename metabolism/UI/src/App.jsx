@@ -1,119 +1,64 @@
-import { useState, useEffect } from "react";
-import "./App.css";
-import Gauge from "./components/Gauge";
-import BodyRepresentation from "./components/BodyRepresentation";
+import { useEffect, useMemo, useState } from "react";
+import StatusHud from "./components/StatusHud";
+import HealthPanel from "./components/HealthPanel";
 import HealMenu from "./components/HealMenu";
-import SleepOverlay from './components/SleepOverlay';
-
+import SleepOverlay from "./components/SleepOverlay";
+import { indexBodyParts } from "./utils/injury";
 
 function App() {
-  const [isHudVisible, setHudVisible] = useState(false);
-  const [isAllHudVisible, setAllHudVisible] = useState(true);
-  const [gauges, setGauges] = useState(null);
-  const [bodyParts, setBodyParts] = useState(null);
-  const [consumables, setConsumables] = useState([]);
-  const [isHealMenuOpen, setHealMenuOpen] = useState(false);
-  const [sleepIntensity, setSleepIntensity] = useState(0);
+    const [isHudVisible, setHudVisible] = useState(false);
+    const [isAllHudVisible, setAllHudVisible] = useState(true);
+    const [gauges, setGauges] = useState(null);
+    const [bodyParts, setBodyParts] = useState(null);
+    const [consumables, setConsumables] = useState([]);
+    const [isHealMenuOpen, setHealMenuOpen] = useState(false);
+    const [sleepIntensity, setSleepIntensity] = useState(0);
 
-  useEffect(() => {
-    const handler = (event) => {
-      if (event.data.action === "setHudVisible") {
-        setHudVisible(event.data.value);
-      }
-      else if (event.data.action === "updateState") {
-        setGauges(event.data.value);
-      }
-      else if (event.data.action === "setAllHudVisible") {
-        setAllHudVisible(event.data.value);
-      }
-      else if (event.data.action === "updateBodyParts") {
-        setBodyParts(event.data.value);
-      }
-      else if (event.data.action === "updateConsumables") {
-        setConsumables(event.data.value);
-      }
-      else if (event.data.action === "toggleHealMenu") {
-        setHealMenuOpen(event.data.value);
-      }
-      else if (event.data.action === "updateSleepEffect") {
-        setSleepIntensity(event.data.value);
-      }
-    };
+    // messages sent by the client script (SendNuiMessage)
+    useEffect(() => {
+        const handlers = {
+            setHudVisible: setHudVisible,
+            setAllHudVisible: setAllHudVisible,
+            updateState: setGauges,
+            updateBodyParts: setBodyParts,
+            updateConsumables: setConsumables,
+            toggleHealMenu: setHealMenuOpen,
+            updateSleepEffect: setSleepIntensity,
+        };
 
-    window.addEventListener("message", handler);
-    return () => window.removeEventListener("message", handler);
-  }, []);
+        const onMessage = (event) => {
+            const handler = handlers[event.data?.action];
+            if (handler) handler(event.data.value);
+        };
 
-  return (
-    <div id="container">
-      {
-        !isHealMenuOpen && gauges && bodyParts && isAllHudVisible && (
-          <div id="permanent-gauge-container">
-            <Gauge
-              key="PV"
-              label="PV"
-              color="rgb(0, 85, 0)"
-              value={bodyParts.Health.Health}
-              maxValue={bodyParts.Health.MaxHealth}
-            />
-            {
-              gauges.Permanents.map(gauge => (
-                <Gauge
-                  key={gauge.Name}
-                  label={gauge.Name}
-                  color="rgb(0, 85, 0)"
-                  value={gauge.Value}
-                  maxValue={gauge.Max}
+        window.addEventListener("message", onMessage);
+        return () => window.removeEventListener("message", onMessage);
+    }, []);
+
+    const parts = useMemo(() => indexBodyParts(bodyParts?.BodyParts), [bodyParts]);
+    const hasData = gauges && bodyParts;
+
+    return (
+        <div id="container">
+            {hasData && (
+                <StatusHud
+                    health={bodyParts.Health}
+                    permanents={gauges.Permanents}
+                    visible={isAllHudVisible}
                 />
-              ))
-            }
-          </div>
-        )
-      }
+            )}
 
-      {
-        !isHealMenuOpen && bodyParts && isHudVisible && isAllHudVisible && (
-          <div id="body-part-container" /*style={{ display: "flex", flexDirection: "column", color: "red" }}*/>
-            {
-              <BodyRepresentation bodyParts={bodyParts.BodyParts} />
-            }
-          </div>
-        )
-      }
+            {hasData && isHudVisible && isAllHudVisible && !isHealMenuOpen && (
+                <HealthPanel health={bodyParts.Health} parts={parts} hiddens={gauges.Hiddens} />
+            )}
 
-      {
-        isHealMenuOpen && (
-          <HealMenu consumables={consumables} onClose={() => setHealMenuOpen(false)} />
-        )
-      }
+            {isHealMenuOpen && (
+                <HealMenu consumables={consumables} parts={parts} onClose={() => setHealMenuOpen(false)} />
+            )}
 
-      {
-        !isHealMenuOpen && gauges && isHudVisible && isAllHudVisible && (
-          <div id="hidden-gauge-container">
-            {
-              gauges.Hiddens.map(gauge => (
-
-                gauge.Name !== "Temperature" ?
-                  <Gauge
-                    key={gauge.Name}
-                    label={gauge.Name}
-                    color="rgb(128, 126, 126)"
-                    value={gauge.Value}
-                    maxValue={gauge.Max} />
-                  :
-                  <div>
-                    <span>{gauge.Name}</span> :
-                    <span> {gauge.Value}</span>
-                  </div>
-              ))
-            }
-          </div>
-        )
-      }
-
-      <SleepOverlay intensity={sleepIntensity} />
-    </div>
-  );
+            <SleepOverlay intensity={sleepIntensity} />
+        </div>
+    );
 }
 
 export default App;

@@ -1,0 +1,88 @@
+/* ------------------------------------------------------------------
+   GTA V look : condensed font, translucent black, white text,
+   colored bars on a darker background of the same hue.
+   Every size is in rem and the root size follows the screen height,
+   so the UI scales like the game HUD (16px at 1080p).
+------------------------------------------------------------------- */
+
+:root {
+    font-size: calc(100vh / 67.5);
+
+    --font: "Barlow Condensed", "Arial Narrow", sans-serif;
+
+    --white: rgb(240, 240, 240);
+    --text-dim: rgba(240, 240, 240, 0.6);
+    --black-90: rgba(0, 0, 0, 0.9);
+    --black-75: rgba(0, 0, 0, 0.75);
+    --black-60: rgba(0, 0, 0, 0.6);
+    --black-40: rgba(0, 0, 0, 0.4);
+
+    /* GTA menu colors */
+    --menu-width: 27rem;
+    --menu-blue: rgb(93, 182, 229);
+    --menu-row-height: 2.35rem;
+    --menu-selected-bg: rgb(240, 240, 240);
+    --menu-selected-text: rgb(15, 15, 15);
+
+    /* injury states */
+    --state-healthy: 114, 204, 114;
+    --state-injured: 240, 160, 40;
+    --state-critical: 224, 50, 50;
+    --state-disabled: 120, 20, 20;
+
+    /* status HUD position: just right of the minimap (bottom left) */
+    --hud-left: 16.2vw;
+    --hud-bottom: 2.4vh;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    /* the game is behind the NUI page: never paint a background */
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+}
+
+body {
+    font-family: var(--font);
+    font-weight: 500;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+#container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* text outline used everywhere on the HUD, like the game */
+.text-shadow {
+    text-shadow:
+        0 0 0.15rem rgba(0, 0, 0, 0.9),
+        0.06rem 0.06rem 0 rgba(0, 0, 0, 0.8);
+}
+
+.fade-enter {
+    animation: fade-in 0.18s ease-out both;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(0.4rem); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* low value: the bar / icon flashes */
+@keyframes critical-flash {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+}

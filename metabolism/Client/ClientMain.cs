@@ -63,11 +63,14 @@ namespace metabolism.Client
             // ---- NUI callbacks ----
             RegisterNuiCallbackType("useConsumable");
             RegisterNuiCallbackType("closeHealMenu");
+            RegisterNuiCallbackType("playSound");
 
             EventHandlers["__cfx_nui:useConsumable"] +=
                 new Action<IDictionary<string, object>, CallbackDelegate>(healMenu.OnNuiUseConsumable);
             EventHandlers["__cfx_nui:closeHealMenu"] +=
                 new Action<IDictionary<string, object>, CallbackDelegate>(healMenu.OnNuiClose);
+            EventHandlers["__cfx_nui:playSound"] +=
+                new Action<IDictionary<string, object>, CallbackDelegate>(healMenu.OnNuiPlaySound);
 
             // ---- commands ----
             RegisterCommand("heal", new Action(healMenu.Toggle), false);

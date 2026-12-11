@@ -48,6 +48,7 @@ namespace metabolism.Client.Hud
         {
             _isHudVisible = visible;
             Nui.Send("setHudVisible", visible);
+            HealMenuService.PlayMenuSound("NAV_UP_DOWN");
         }
 
         private void SetAllHudVisible(bool visible)

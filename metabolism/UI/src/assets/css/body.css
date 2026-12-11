@@ -1,0 +1,30 @@
+/* ---------------- body silhouette ---------------- */
+
+.body-silhouette {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.body-zone {
+    fill: rgba(var(--zone-color), 0.55);
+    stroke: rgb(var(--zone-color));
+    stroke-width: 2.5;
+    transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.body-zone.is-healthy  { --zone-color: 225, 225, 225; }
+.body-zone.is-injured  { --zone-color: var(--state-injured); }
+.body-zone.is-critical { --zone-color: var(--state-critical); animation: critical-flash 1.1s infinite; }
+.body-zone.is-disabled {
+    --zone-color: var(--state-critical);
+    fill: rgba(var(--state-disabled), 0.85);
+    stroke-dasharray: 6 4;
+}
+
+/* zone targeted in the heal menu */
+.body-zone.is-target {
+    stroke: var(--menu-blue);
+    stroke-width: 5;
+    filter: drop-shadow(0 0 6px rgba(93, 182, 229, 0.9));
+}

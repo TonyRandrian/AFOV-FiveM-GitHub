@@ -15,7 +15,10 @@ function SleepOverlay({ intensity }) {
     const currentRef = useRef(EYE_OPEN);
     const targetRef = useRef(EYE_OPEN);
 
-    targetRef.current = targetOpen(intensity);
+        // the animation loop reads the target from the ref: update it outside of render
+    useEffect(() => {
+        targetRef.current = targetOpen(intensity);
+    }, [intensity]);
 
     useEffect(() => {
         let raf;
