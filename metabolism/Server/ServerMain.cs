@@ -5,6 +5,7 @@ using metabolism.Server.Application.Services;
 using metabolism.Server.Application.Utils;
 using metabolism.Server.Infrastructure.Config;
 using metabolism.Server.Infrastructure.Network;
+using metabolism.Server.Infrastructure.World;
 using System;
 using System.Threading.Tasks;
 using static CitizenFX.Core.Native.API;
@@ -15,6 +16,7 @@ namespace metabolism.Server
     {
         private readonly GaugeService _gauges;
         private readonly DrowningService _drowning;
+        private readonly BodyTemperatureService _bodyTemperature;
 
 
         public ServerMain()
@@ -28,6 +30,7 @@ namespace metabolism.Server
             JsonAnimationConfigProvider animationConfig = new JsonAnimationConfigProvider(resourceName);
             JsonConsumableConfigProvider consumableConfig = new JsonConsumableConfigProvider(resourceName);
             JsonGaugeRestrictionConfigProvider gaugeRestrictionConfig = new JsonGaugeRestrictionConfigProvider(resourceName);
+            JsonBodyTemperatureConfigProvider bodyTemperatureConfig = new JsonBodyTemperatureConfigProvider(resourceName);
 
             PlayerRegistry registry = new PlayerRegistry();
             ClientNotifier notifier = new ClientNotifier();
@@ -41,12 +44,12 @@ namespace metabolism.Server
             FlyEffectService flyEffect = new FlyEffectService(notifier);
             NeedsAccidentService needsAccident = new NeedsAccidentService(notifier);
             _gauges = new GaugeService(registry,
-                notifier, 
-                restrictions, 
-                animations, 
-                sleepEffect, 
-                movementSpeed, 
-                flyEffect, 
+                notifier,
+                restrictions,
+                animations,
+                sleepEffect,
+                movementSpeed,
+                flyEffect,
                 needsAccident);
             BodyPartService bodyParts = new BodyPartService(
                 registry,
@@ -56,6 +59,10 @@ namespace metabolism.Server
                 restrictions,
                 animations);
             _drowning = new DrowningService(registry, bodyParts);
+            _bodyTemperature = new BodyTemperatureService(
+                registry,
+                new StateBagAmbientTemperatureProvider(GlobalState),
+                bodyTemperatureConfig);
             ConsumableService consumables = new ConsumableService(registry, notifier, restrictions, animations, consumableConfig);
 
             PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables);
@@ -77,6 +84,7 @@ namespace metabolism.Server
         private async Task OnTick()
         {
             await Delay(1000);
+            _bodyTemperature.Update(1f);
             _gauges.Update(1f);
             _drowning.Update(1f);
         }

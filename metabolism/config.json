@@ -110,6 +110,7 @@
     "DefaultMinValue": 34.0,
     "DefaultVariationRegen": 0.0,
     "DefaultVariationDrain": 0.0,
-    "DisplayType": "Hidden"
+    "DisplayType": "Hidden",
+    "DefaultStartValue":  37.0,
   }
 ]
