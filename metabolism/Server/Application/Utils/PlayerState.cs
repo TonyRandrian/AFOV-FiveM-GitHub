@@ -14,6 +14,7 @@ namespace metabolism.Server.Application.Utils
         public List<CharacterGaugeStatus> Gauges { get; }
         public IReadOnlyList<BodyPartCharacterStatus> BodyPartsStatus { get; }
         public PlayerActivity Activity { get; set; } = PlayerActivity.None;
+        public float TemperatureSpeedMultiplier { get; set; } = 1f;
         public Dictionary<string, int> Consumables { get; } = new Dictionary<string, int>();
 
 

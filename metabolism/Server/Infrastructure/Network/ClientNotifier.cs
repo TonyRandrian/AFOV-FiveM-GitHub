@@ -127,5 +127,10 @@ namespace metabolism.Server.Infrastructure.Network
         {
             BaseScript.TriggerClientEvent(Events.NEEDS_ACCIDENT, state.Handle);
         }
+
+        public void SendTemperatureEffect(PlayerState state, float shiver, float blur)
+        {
+            state.Player.TriggerEvent(Events.UPDATE_TEMPERATURE_EFFECT, shiver, blur);
+        }
     }
 }

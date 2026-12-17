@@ -17,18 +17,24 @@ namespace metabolism.Client.Character
         private readonly MovementService _movement;
         private readonly SleepEffectService _sleepEffect;
         private readonly FlyEffectService _flyEffect;
+        private readonly TemperatureEffectService _temperatureEffect;
+        private readonly ScreenBlurService _screenBlur;
 
 
         public PlayerLifeService(
             InjuryAnimationService injuryAnimations,
             MovementService movement,
             SleepEffectService sleepEffect,
-            FlyEffectService flyEffect)
+            FlyEffectService flyEffect,
+            TemperatureEffectService temperatureEffect,
+            ScreenBlurService screenBlur)
         {
             _injuryAnimations = injuryAnimations;
             _movement = movement;
             _sleepEffect = sleepEffect;
             _flyEffect = flyEffect;
+            _temperatureEffect = temperatureEffect;
+            _screenBlur = screenBlur;
         }
 
         public async void OnPlayerDied()
@@ -80,6 +86,8 @@ namespace metabolism.Client.Character
             _movement.ResetClipset();
             _sleepEffect.Reset();
             _flyEffect.Reset();
+            _temperatureEffect.Reset();
+            _screenBlur.Reset();
         }
 
         private async Task PlayDrowningDeath(int ped)

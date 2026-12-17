@@ -8,5 +8,6 @@
         public float ColdSensitivity { get; set; }
         public float HeatSensitivity { get; set; }
         public float ResponseSeconds { get; set; }
+        public TemperatureEffectsSettings Effects { get; set; }
     }
 }

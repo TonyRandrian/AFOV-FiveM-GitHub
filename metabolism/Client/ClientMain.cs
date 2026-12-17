@@ -25,10 +25,13 @@ namespace metabolism.Client
             HealMenuService healMenu = new HealMenuService();
             MovementService movement = new MovementService();
             InjuryAnimationService injuryAnimations = new InjuryAnimationService(animationGuard);
-            SleepEffectService sleepEffect = new SleepEffectService();
+            ScreenBlurService screenBlur = new ScreenBlurService();
+            SleepEffectService sleepEffect = new SleepEffectService(screenBlur);
+            TemperatureEffectService temperatureEffect = new TemperatureEffectService(animationGuard, injuryAnimations, screenBlur);
             FlyEffectService flyEffect = new FlyEffectService();
             NeedsAccidentService needsAccident = new NeedsAccidentService(animationGuard);
-            PlayerLifeService playerLife = new PlayerLifeService(injuryAnimations, movement, sleepEffect, flyEffect);
+            PlayerLifeService playerLife = new PlayerLifeService(
+                injuryAnimations, movement, sleepEffect, flyEffect, temperatureEffect, screenBlur);
             ActivityService activity = new ActivityService();
             DamageReporter damageReporter = new DamageReporter();
 
@@ -59,6 +62,8 @@ namespace metabolism.Client
                 new Action<float>(flyEffect.OnFlyEffectUpdated);
             EventHandlers[Events.NEEDS_ACCIDENT] +=
                 new Action<string>(needsAccident.OnNeedsAccident);
+            EventHandlers[Events.UPDATE_TEMPERATURE_EFFECT] +=
+                new Action<float, float>(temperatureEffect.OnTemperatureEffectUpdated);
 
             // ---- NUI callbacks ----
             RegisterNuiCallbackType("useConsumable");
@@ -82,7 +87,8 @@ namespace metabolism.Client
             Tick += hud.OnTick;
             Tick += injuryAnimations.OnTick;
             Tick += activity.OnTick;
-            Tick += sleepEffect.OnTick;
+            Tick += screenBlur.OnTick;
+            Tick += temperatureEffect.OnTick;
             Tick += flyEffect.OnTick;
             Tick += needsAccident.OnWetnessTick;
         }

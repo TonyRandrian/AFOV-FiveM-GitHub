@@ -22,6 +22,7 @@ namespace metabolism.Client.Animations
         private int _pendingInterval = 0;
         // the animation couldn't be played (vehicle, ragdoll...): retried when possible
         private bool _isAnimationBlocked = false;
+        public bool HasActiveAnimation => !string.IsNullOrEmpty(_pendingDictionary);
 
 
         public InjuryAnimationService(AnimationGuard guard)

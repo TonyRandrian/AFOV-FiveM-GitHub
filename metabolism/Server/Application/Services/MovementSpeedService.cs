@@ -16,7 +16,8 @@ namespace metabolism.Server.Application.Services
 
         public void Refresh(PlayerState state)
         {
-            float multiplier = MovementSpeedResolver.Resolve(state.Gauges);
+            float multiplier = MovementSpeedResolver.Resolve(state.Gauges)
+                * state.TemperatureSpeedMultiplier;
             _notifier.SendMovementSpeed(state, multiplier);
         }
     }

@@ -4,5 +4,37 @@
   "ComfortMaxCelsius": 26.0,
   "ColdSensitivity": 0.15,
   "HeatSensitivity": 0.25,
-  "ResponseSeconds": 30.0
+  "ResponseSeconds": 300.0,
+  "Effects": {
+    "Shiver": {
+      "StartCelsius": 36.0,
+      "FullCelsius": 35.0,
+      "Strength": 1.0
+    },
+    "Slowdown": {
+      "StartCelsius": 35.5,
+      "FullCelsius": 34.5,
+      "Strength": 0.4
+    },
+    "ColdDamage": {
+      "StartCelsius": 35.0,
+      "FullCelsius": 34.0,
+      "Strength": 0.5
+    },
+    "Thirst": {
+      "StartCelsius": 37.5,
+      "FullCelsius": 38.5,
+      "Strength": 2.0
+    },
+    "Blur": {
+      "StartCelsius": 38.0,
+      "FullCelsius": 39.5,
+      "Strength": 0.6
+    },
+    "HeatDamage": {
+      "StartCelsius": 39.0,
+      "FullCelsius": 41.0,
+      "Strength": 0.5
+    }
+  }
 }

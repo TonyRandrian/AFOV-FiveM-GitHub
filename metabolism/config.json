@@ -106,11 +106,11 @@
     "VariationCondition": "CUSTOM",
     "UpperCriticalThreshold": 39.0,
     "LowerCriticalThreshold": 35.0,
-    "DefaultMaxValue": 39.0,
+    "DefaultMaxValue": 41.0,
     "DefaultMinValue": 34.0,
     "DefaultVariationRegen": 0.0,
     "DefaultVariationDrain": 0.0,
     "DisplayType": "Hidden",
-    "DefaultStartValue":  37.0,
+    "DefaultStartValue":  37.0
   }
 ]

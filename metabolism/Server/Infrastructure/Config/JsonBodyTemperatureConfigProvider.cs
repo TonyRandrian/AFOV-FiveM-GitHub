@@ -37,6 +37,9 @@ namespace metabolism.Server.Infrastructure.Config
             if (settings.ComfortMinCelsius > settings.ComfortMaxCelsius)
                 throw new InvalidOperationException($"[Metabolism] {_filePath} : ComfortMinCelsius must not exceed ComfortMaxCelsius");
 
+            if (settings.Effects == null)
+                throw new InvalidOperationException($"[Metabolism] {_filePath} : Effects is missing");
+
             Debug.WriteLine($"[Metabolism] Body temperature settings loaded.");
             return settings;
         }

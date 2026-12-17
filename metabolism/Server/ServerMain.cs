@@ -17,6 +17,7 @@ namespace metabolism.Server
         private readonly GaugeService _gauges;
         private readonly DrowningService _drowning;
         private readonly BodyTemperatureService _bodyTemperature;
+        private readonly TemperatureEffectService _temperatureEffects;
 
 
         public ServerMain()
@@ -63,6 +64,7 @@ namespace metabolism.Server
                 registry,
                 new StateBagAmbientTemperatureProvider(GlobalState),
                 bodyTemperatureConfig);
+            _temperatureEffects = new TemperatureEffectService(registry, notifier, bodyParts, bodyTemperatureConfig);
             ConsumableService consumables = new ConsumableService(registry, notifier, restrictions, animations, consumableConfig);
 
             PlayerEventsHandler handler = new PlayerEventsHandler(sessions, _gauges, bodyParts, consumables);
@@ -87,6 +89,7 @@ namespace metabolism.Server
             _bodyTemperature.Update(1f);
             _gauges.Update(1f);
             _drowning.Update(1f);
+            _temperatureEffects.Update(1f);
         }
     }
 }

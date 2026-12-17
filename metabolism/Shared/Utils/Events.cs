@@ -22,4 +22,5 @@ public static class Events
     public const string SET_GAUGE = "metabolism:setGauge";
     public const string UPDATE_FLY_EFFECT = "metabolism:updateFlyEffect";
     public const string NEEDS_ACCIDENT = "metabolism:needsAccident";
+    public const string UPDATE_TEMPERATURE_EFFECT = "metabolism:updateTemperatureEffect";
 }
