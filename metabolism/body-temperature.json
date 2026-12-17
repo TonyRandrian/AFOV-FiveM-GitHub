@@ -1,0 +1,8 @@
+{
+  "NormalCelsius": 37.0,
+  "ComfortMinCelsius": 15.0,
+  "ComfortMaxCelsius": 26.0,
+  "ColdSensitivity": 0.15,
+  "HeatSensitivity": 0.25,
+  "ResponseSeconds": 30.0
+}

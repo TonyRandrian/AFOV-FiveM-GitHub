@@ -18,7 +18,7 @@ namespace metabolism.Server.Domain
         {
             Definition = def;
             Max = def.DefaultMaxValue;
-            Value = def.DefaultMaxValue;
+            Value = def.DefaultStartValue ?? def.DefaultMaxValue;
             DrainPerSecond = def.DefaultVariationDrain;
             RegenPerSecond = def.DefaultVariationRegen;
             _secondsSinceActive = 0f;
@@ -47,7 +47,7 @@ namespace metabolism.Server.Domain
 
         public void Reset()
         {
-            Value = Max;
+            Value = Definition.DefaultStartValue ?? Max;
             _secondsSinceActive = 0f;
         }
     }
